@@ -21,7 +21,7 @@ struct ContentView: View {
                 case .idle:
                     VStack(spacing: 16) {
                         Image(systemName: "figure.tennis").font(.system(size: 56))
-                        Text("拍一段网球视频，把球速、轨迹和落点画到方格图上")
+                        Text("拍一段网球视频，把球速和轨迹直接叠加在画面上")
                             .multilineTextAlignment(.center)
                         Button("导入视频") { showImporter = true }
                             .buttonStyle(.borderedProminent)
@@ -90,18 +90,39 @@ struct ResultView: View {
     @State private var showTrajectory = true
     @State private var showHeatmap = false
     @State private var panel = 0
+    @State private var overlay: OverlayPayloadDTO?
 
     var body: some View {
         VStack(spacing: 0) {
             Picker("", selection: $panel) {
-                Text("方格图").tag(0)
+                Text("视频叠加").tag(0)
                 Text("逐拍").tag(1)
                 Text("发球").tag(2)
+                Text("方格图").tag(3)
             }
             .pickerStyle(.segmented)
             .padding(.horizontal)
 
             if panel == 0 {
+                if let overlay = overlay {
+                    VideoOverlayScreen(
+                        payload: overlay,
+                        videoURL: OverlayPayloadDTO.renderedVideoURL(),
+                        fallbackResult: result)
+                } else {
+                    VStack(spacing: 10) {
+                        Image(systemName: "film.stack").font(.system(size: 44))
+                        Text("视频叠加数据尚未生成")
+                        Text("ball overlay JSON 需随解析结果一并产出")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    .padding()
+                }
+            } else if panel == 1 {
+                ShotListView(shots: result.shots, selectedShotID: $selectedShotID)
+            } else if panel == 2 {
+                ServePanelView(shots: result.shots)
+            } else {
                 VStack {
                     CourtGridView(
                         shots: result.shots,
@@ -116,10 +137,6 @@ struct ResultView: View {
                     }
                 }
                 .padding()
-            } else if panel == 1 {
-                ShotListView(shots: result.shots, selectedShotID: $selectedShotID)
-            } else {
-                ServePanelView(shots: result.shots)
             }
 
             HStack {
@@ -130,6 +147,12 @@ struct ResultView: View {
             .font(.caption)
             .foregroundStyle(.secondary)
             .padding(.bottom, 8)
+        }
+        .task {
+            if let url = Bundle.main.url(forResource: "video_overlay_data", withExtension: "json"),
+               let loaded = try? OverlayPayloadDTO.load(from: url) {
+                overlay = loaded
+            }
         }
     }
 }
