@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网球视频解析 · Windows 版</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">●</span>
+      <div>
+        <h1>网球视频解析</h1>
+        <p>球速 / 轨迹 / 落点 · 直接叠加在原视频上</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="health" class="badge">本地服务</span>
+      <button id="runBtn" class="btn primary">开始解析</button>
+    </div>
+  </header>
+
+  <div id="progressPanel" class="progress-panel hidden">
+    <div class="progress-head">
+      <span id="progressMsg">准备中…</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+  </div>
+
+  <div id="errorBox" class="error-box hidden"></div>
+
+  <div class="workspace">
+    <section class="stage">
+      <div class="video-wrap">
+        <video id="video" preload="metadata" playsinline>
+          <source src="/api/video" type="video/mp4">
+          浏览器不支持视频播放。
+        </video>
+        <div id="emptyHint" class="empty-hint">
+          <div class="empty-icon">▷</div>
+          <p>尚无叠加视频</p>
+          <span>点击右上角「开始解析」生成</span>
+        </div>
+      </div>
+      <div class="player-controls">
+        <button id="playBtn" class="icon-btn" title="播放/暂停">▶</button>
+        <span id="timeLabel" class="time">00:00 / 00:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0">
+        <button id="muteBtn" class="icon-btn" title="静音">🔊</button>
+      </div>
+      <div id="summary" class="summary hidden"></div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <h2>逐拍数据</h2>
+        <span id="shotCount" class="count">0 拍</span>
+      </div>
+      <div id="shotList" class="shot-list"></div>
+      <div class="disclaimer">球速为单目视频拟合参考值，未经雷达枪 / 第二机位验证。</div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span id="configLine">素材路径加载中…</span>
+    <span>本机回环地址 · 数据不上传</span>
+  </footer>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

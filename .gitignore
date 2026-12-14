@@ -20,6 +20,10 @@ datasets/probe_frames/sequence_far.jpg
 datasets/probe_frames/strip_*.jpg
 datasets/probe_frames/overlay_check/
 
+# Windows 应用运行产物
+windows_app/work/
+windows_app/server.pid
+
 # 系统文件
 .DS_Store
 Thumbs.db
