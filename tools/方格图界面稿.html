@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>网球数据板 · 方格图高保真稿</title>
+<style>
+  :root {
+    --bg: #e9eef5;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #d8dee8;
+    --near: #2f6fed;
+    --far: #0aa6a0;
+    --accent: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 64px;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+                 "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  .page { max-width: 1120px; margin: 0 auto; }
+  .header { margin-bottom: 24px; }
+  .header h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .3px; }
+  .header p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .layout { display: flex; gap: 36px; align-items: flex-start; flex-wrap: wrap; }
+
+  .phone {
+    width: 390px; height: 844px; flex: 0 0 auto;
+    background: var(--card); border-radius: 46px;
+    box-shadow: 0 24px 70px rgba(24, 39, 75, .18), 0 0 0 10px #f8fafc;
+    overflow: hidden; display: flex; flex-direction: column;
+    position: relative;
+  }
+  .statusbar {
+    height: 44px; padding: 14px 24px 0;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; font-weight: 600;
+  }
+  .statusbar .icons { display: flex; gap: 6px; align-items: center; }
+  .navbar {
+    height: 44px; display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 600; border-bottom: 1px solid #f0f2f6;
+  }
+  .segment {
+    margin: 12px 16px 4px; padding: 3px; background: #eef1f6;
+    border-radius: 10px; display: flex; font-size: 13px;
+  }
+  .segment div {
+    flex: 1; text-align: center; padding: 7px 0; border-radius: 8px;
+    color: var(--muted);
+  }
+  .segment div.on { background: #fff; color: var(--ink); font-weight: 600;
+                    box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .court-wrap { padding: 4px 12px 0; }
+  #court { width: 100%; height: 466px; display: block; }
+  .controls {
+    display: flex; gap: 18px; justify-content: center;
+    font-size: 12px; color: var(--muted); padding: 2px 0 8px;
+  }
+  .controls label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+  .card {
+    margin: 0 16px; padding: 12px 14px; border-radius: 14px;
+    background: #f5f7fb; border: 1px solid #e8edf4;
+  }
+  .card .head { display: flex; justify-content: space-between; align-items: center; }
+  .card .head b { font-size: 14px; }
+  .card .head span { font-size: 11px; color: var(--muted); }
+  .speeds { display: flex; margin-top: 10px; }
+  .speed { flex: 1; text-align: center; }
+  .speed .k { font-size: 11px; color: var(--muted); }
+  .speed .v { font-size: 21px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .speed .u { font-size: 10px; color: var(--muted); }
+  .meta {
+    display: flex; justify-content: space-between;
+    margin-top: 10px; font-size: 11px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .disclaimer { margin-top: 8px; font-size: 10px; color: #9aa2af; line-height: 1.5; }
+  .tabbar {
+    margin-top: auto; height: 62px; border-top: 1px solid #eceff4;
+    display: flex; padding: 8px 0 16px;
+  }
+  .tabbar div { flex: 1; text-align: center; font-size: 10px; color: var(--muted); }
+  .tabbar div.on { color: var(--near); font-weight: 600; }
+  .tabbar .sym { display: block; font-size: 20px; line-height: 24px; }
+
+  .notes { flex: 1 1 360px; max-width: 560px; }
+  .notes h2 { font-size: 16px; margin: 0 0 12px; }
+  .note {
+    background: var(--card); border-radius: 14px; padding: 14px 16px;
+    margin-bottom: 12px; box-shadow: 0 2px 10px rgba(24,39,75,.05);
+  }
+  .note h3 { margin: 0 0 6px; font-size: 13px; }
+  .note p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.75; }
+  .legend { display: flex; gap: 16px; font-size: 12px; margin-top: 8px; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+              margin-right: 5px; }
+  .stat { display: flex; gap: 14px; font-size: 12px; margin-top: 8px; flex-wrap: wrap; }
+  .stat b { font-size: 16px; display: block; }
+  .warn { border-left: 3px solid var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <h1>口袋球场数据板 · 方格图高保真稿</h1>
+    <p>数据来自真实素材「德约科维奇训练2.mp4」：单机位 30fps、人工标注、9 段收敛拟合。
+       点击球场上的落点可切换选中拍；开关可控制轨迹与热力图。</p>
+  </div>
+
+  <div class="layout">
+    <div class="phone">
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons">
+          <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.2 1 4.4A10 10 0 0 1 15 4.4Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <svg width="24" height="12" viewBox="0 0 24 12"><rect x="0.5" y="0.5" width="20" height="11" rx="3" fill="none" stroke="currentColor"/><rect x="2.5" y="2.5" width="15" height="7" rx="1.5"/><rect x="22" y="4" width="1.5" height="4" rx="0.7"/></svg>
+        </span>
+      </div>
+      <div class="navbar">网球数据板</div>
+      <div class="segment">
+        <div class="on">方格图</div><div>逐拍</div><div>发球</div>
+      </div>
+      <div class="court-wrap"><svg id="court" viewBox="0 0 366 466"></svg></div>
+      <div class="controls">
+        <label><input type="checkbox" id="trajToggle" checked> 轨迹</label>
+        <label><input type="checkbox" id="heatToggle"> 热力图</label>
+      </div>
+      <div class="card">
+        <div class="head"><b id="shotTitle">第 1 拍</b><span id="conf">置信度 54%</span></div>
+        <div class="speeds">
+          <div class="speed"><div class="k">出拍</div><div class="v" id="vHit">92</div><div class="u">km/h · 离拍</div></div>
+          <div class="speed"><div class="k">落地前</div><div class="v" id="vPre">63</div><div class="u">km/h · 0.1s</div></div>
+          <div class="speed"><div class="k">全程均值</div><div class="v" id="vAvg">72</div><div class="u">km/h · 弧长</div></div>
+        </div>
+        <div class="meta"><span id="landing">落点 X 6.07 / Y 0.45 m</span><span id="rmse">RMSE 1.87 px</span></div>
+        <div class="disclaimer">参考值：单机位 + 人工标注。绝对球速与落点误差未经雷达枪 / 第二机位验证。</div>
+      </div>
+      <div class="tabbar">
+        <div class="on"><span class="sym">◉</span>分析</div>
+        <div><span class="sym">◎</span>机位</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <h2>设计要点</h2>
+      <div class="note">
+        <h3>1. 方格图是核心表达</h3>
+        <p>平面球场按 1 米网格绘制，X 沿球场长度向上、Y 沿宽度向左，与世界坐标系一致。
+           落点直接画在方格图上，不依赖视频背景；近端球员用蓝色、远端用青色。</p>
+        <div class="legend">
+          <span><i style="background:var(--near)"></i>近端击球</span>
+          <span><i style="background:var(--far)"></i>远端击球</span>
+          <span><i style="background:var(--accent)"></i>当前选中</span>
+        </div>
+      </div>
+      <div class="note">
+        <h3>2. 球速三口径并列</h3>
+        <p>出拍、落地前、全程均值同时展示并各自标注口径，避免把单一数字误读为“真实球速”。
+           列表页同样并列显示，不做裸数字。</p>
+      </div>
+      <div class="note">
+        <h3>3. 真实数据回填</h3>
+        <p>界面中的 9 个落点与轨迹全部由真实标注拟合生成，未使用演示数据。</p>
+        <div class="stat">
+          <span><b>9/9</b>落点界内</span>
+          <span><b>9/9</b>物理方向正确</span>
+          <span><b>1.75 px</b>平均 RMSE</span>
+        </div>
+      </div>
+      <div class="note warn">
+        <h3>4. 精度边界如实声明</h3>
+        <p>缺少雷达枪与第二机位，绝对球速和落点精度未验证。焦距 f=1572px 由球网高度
+           0.914m 投影约 74px 独立锚定，但焦距 ±20% 会让球速变化约 ±22%。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const DATA = {
+  "source": "德约科维奇训练2.mp4，单机位 30fps，人工标注",
+  "focal_px": 1572.529,
+  "note": "参考值；绝对球速与落点精度未经雷达枪/第二机位验证",
+  "shots": [
+    {
+      "id": 1,
+      "hit_frame": 109,
+      "hitter": "near",
+      "type": "forehand",
+      "speed_hit_kmh": 92.8,
+      "speed_pre_land_kmh": 63.8,
+      "speed_avg_kmh": 74.3,
+      "landing_x": 6.0679,
+      "landing_y": 0.4483,
+      "rmse_px": 1.87,
+      "confidence": 0.578,
+      "n_obs": 24,
+      "traj": [
+        [
+          -15.0379,
+          0.8871
+        ],
+        [
+          -13.7798,
+          0.8609
+        ],
+        [
+          -12.5532,
+          0.8354
+        ],
+        [
+          -11.3568,
+          0.8105
+        ],
+        [
+          -10.1888,
+          0.7863
+        ],
+        [
+          -9.048,
+          0.7625
+        ],
+        [
+          -7.9332,
+          0.7394
+        ],
+        [
+          -6.843,
+          0.7167
+        ],
+        [
+          -5.7765,
+          0.6945
+        ],
+        [
+          -4.7326,
+          0.6728
+        ],
+        [
+          -3.7105,
+          0.6516
+        ],
+        [
+          -2.7092,
+          0.6308
+        ],
+        [
+          -1.728,
+          0.6104
+        ],
+        [
+          -0.7661,
+          0.5904
+        ],
+        [
+          0.1772,
+          0.5707
+        ],
+        [
+          1.1024,
+          0.5515
+        ],
+        [
+          2.0103,
+          0.5326
+        ],
+        [
+          2.9013,
+          0.5141
+        ],
+        [
+          3.7759,
+          0.4959
+        ],
+        [
+          4.6347,
+          0.4781
+        ],
+        [
+          5.4781,
+          0.4605
+        ],
+        [
+          6.0679,
+          0.4483
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "hit_frame": 146,
+      "hitter": "far",
+      "type": "backhand",
+      "speed_hit_kmh": 87.0,
+      "speed_pre_land_kmh": 64.1,
+      "speed_avg_kmh": 72.6,
+      "landing_x": -9.4366,
+      "landing_y": 0.1697,
+      "rmse_px": 1.26,
+      "confidence": 0.716,
+      "n_obs": 16,
+      "traj": [
+        [
+          8.157,
+          0.3392
+        ],
+        [
+          6.9719,
+          0.3278
+        ],
+        [
+          5.8149,
+          0.3167
+        ],
+        [
+          4.6846,
+          0.3058
+        ],
+        [
+          3.5797,
+          0.2951
+        ],
+        [
+          2.4991,
+          0.2847
+        ],
+        [
+          1.4418,
+          0.2745
+        ],
+        [
+          0.4067,
+          0.2645
+        ],
+        [
+          -0.6071,
+          0.2548
+        ],
+        [
+          -1.6003,
+          0.2452
+        ],
+        [
+          -2.5738,
+          0.2358
+        ],
+        [
+          -3.5284,
+          0.2266
+        ],
+        [
+          -4.4645,
+          0.2176
+        ],
+        [
+          -5.383,
+          0.2087
+        ],
+        [
+          -6.2844,
+          0.2001
+        ],
+        [
+          -7.1692,
+          0.1915
+        ],
+        [
+          -8.0379,
+          0.1832
+        ],
+        [
+          -8.8911,
+          0.1749
+        ],
+        [
+          -9.4366,
+          0.1697
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "hit_frame": 188,
+      "hitter": "near",
+      "type": "forehand",
+      "speed_hit_kmh": 84.6,
+      "speed_pre_land_kmh": 63.7,
+      "speed_avg_kmh": 71.7,
+      "landing_x": 1.6092,
+      "landing_y": 1.2005,
+      "rmse_px": 1.96,
+      "confidence": 0.56,
+      "n_obs": 21,
+      "traj": [
+        [
+          -14.727,
+          0.3175
+        ],
+        [
+          -13.5731,
+          0.3799
+        ],
+        [
+          -12.4459,
+          0.4408
+        ],
+        [
+          -11.3439,
+          0.5004
+        ],
+        [
+          -10.2662,
+          0.5586
+        ],
+        [
+          -9.2116,
+          0.6156
+        ],
+        [
+          -8.1792,
+          0.6714
+        ],
+        [
+          -7.168,
+          0.7261
+        ],
+        [
+          -6.1773,
+          0.7796
+        ],
+        [
+          -5.2063,
+          0.8321
+        ],
+        [
+          -4.2541,
+          0.8836
+        ],
+        [
+          -3.3202,
+          0.934
+        ],
+        [
+          -2.404,
+          0.9836
+        ],
+        [
+          -1.5048,
+          1.0322
+        ],
+        [
+          -0.6222,
+          1.0799
+        ],
+        [
+          0.2445,
+          1.1267
+        ],
+        [
+          1.0956,
+          1.1727
+        ],
+        [
+          1.6092,
+          1.2005
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "hit_frame": 229,
+      "hitter": "far",
+      "type": "backhand",
+      "speed_hit_kmh": 76.8,
+      "speed_pre_land_kmh": 56.5,
+      "speed_avg_kmh": 63.5,
+      "landing_x": -10.0968,
+      "landing_y": -0.3367,
+      "rmse_px": 1.59,
+      "confidence": 0.643,
+      "n_obs": 26,
+      "traj": [
+        [
+          7.5264,
+          1.2066
+        ],
+        [
+          6.494,
+          1.1162
+        ],
+        [
+          5.4832,
+          1.0277
+        ],
+        [
+          4.493,
+          0.941
+        ],
+        [
+          3.5226,
+          0.856
+        ],
+        [
+          2.5711,
+          0.7727
+        ],
+        [
+          1.6378,
+          0.6909
+        ],
+        [
+          0.722,
+          0.6107
+        ],
+        [
+          -0.177,
+          0.532
+        ],
+        [
+          -1.0598,
+          0.4547
+        ],
+        [
+          -1.927,
+          0.3788
+        ],
+        [
+          -2.7791,
+          0.3041
+        ],
+        [
+          -3.6165,
+          0.2308
+        ],
+        [
+          -4.4398,
+          0.1587
+        ],
+        [
+          -5.2493,
+          0.0878
+        ],
+        [
+          -6.0454,
+          0.0181
+        ],
+        [
+          -6.8285,
+          -0.0505
+        ],
+        [
+          -7.599,
+          -0.1179
+        ],
+        [
+          -8.357,
+          -0.1843
+        ],
+        [
+          -9.103,
+          -0.2497
+        ],
+        [
+          -9.8372,
+          -0.3139
+        ],
+        [
+          -10.0968,
+          -0.3367
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "hit_frame": 275,
+      "hitter": "near",
+      "type": "forehand",
+      "speed_hit_kmh": 90.6,
+      "speed_pre_land_kmh": 64.1,
+      "speed_avg_kmh": 73.9,
+      "landing_x": 4.7299,
+      "landing_y": 0.9918,
+      "rmse_px": 1.75,
+      "confidence": 0.606,
+      "n_obs": 24,
+      "traj": [
+        [
+          -14.9538,
+          -0.419
+        ],
+        [
+          -13.7249,
+          -0.331
+        ],
+        [
+          -12.5262,
+          -0.245
+        ],
+        [
+          -11.3562,
+          -0.1612
+        ],
+        [
+          -10.2136,
+          -0.0793
+        ],
+        [
+          -9.097,
+          0.0008
+        ],
+        [
+          -8.0052,
+          0.079
+        ],
+        [
+          -6.9372,
+          0.1556
+        ],
+        [
+          -5.892,
+          0.2305
+        ],
+        [
+          -4.8686,
+          0.3038
+        ],
+        [
+          -3.8662,
+          0.3757
+        ],
+        [
+          -2.8839,
+          0.4461
+        ],
+        [
+          -1.921,
+          0.5151
+        ],
+        [
+          -0.9769,
+          0.5828
+        ],
+        [
+          -0.0508,
+          0.6492
+        ],
+        [
+          0.8578,
+          0.7143
+        ],
+        [
+          1.7494,
+          0.7782
+        ],
+        [
+          2.6247,
+          0.8409
+        ],
+        [
+          3.484,
+          0.9025
+        ],
+        [
+          4.3279,
+          0.963
+        ],
+        [
+          4.7299,
+          0.9918
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "hit_frame": 310,
+      "hitter": "far",
+      "type": "backhand",
+      "speed_hit_kmh": 81.7,
+      "speed_pre_land_kmh": 57.2,
+      "speed_avg_kmh": 65.6,
+      "landing_x": -9.2567,
+      "landing_y": 2.7363,
+      "rmse_px": 1.89,
+      "confidence": 0.574,
+      "n_obs": 33,
+      "traj": [
+        [
+          10.9671,
+          1.0257
+        ],
+        [
+          9.8736,
+          1.1182
+        ],
+        [
+          8.8044,
+          1.2086
+        ],
+        [
+          7.7583,
+          1.2971
+        ],
+        [
+          6.7343,
+          1.3837
+        ],
+        [
+          5.7314,
+          1.4685
+        ],
+        [
+          4.7487,
+          1.5517
+        ],
+        [
+          3.7854,
+          1.6331
+        ],
+        [
+          2.8406,
+          1.713
+        ],
+        [
+          1.9137,
+          1.7914
+        ],
+        [
+          1.0041,
+          1.8684
+        ],
+        [
+          0.111,
+          1.9439
+        ],
+        [
+          -0.7661,
+          2.0181
+        ],
+        [
+          -1.6276,
+          2.091
+        ],
+        [
+          -2.4742,
+          2.1626
+        ],
+        [
+          -3.3063,
+          2.233
+        ],
+        [
+          -4.1243,
+          2.3022
+        ],
+        [
+          -4.9285,
+          2.3702
+        ],
+        [
+          -5.7194,
+          2.4371
+        ],
+        [
+          -6.4974,
+          2.5029
+        ],
+        [
+          -7.2626,
+          2.5676
+        ],
+        [
+          -8.0155,
+          2.6313
+        ],
+        [
+          -8.7562,
+          2.694
+        ],
+        [
+          -9.2567,
+          2.7363
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "hit_frame": 365,
+      "hitter": "near",
+      "type": "forehand",
+      "speed_hit_kmh": 82.7,
+      "speed_pre_land_kmh": 60.7,
+      "speed_avg_kmh": 68.8,
+      "landing_x": 3.2993,
+      "landing_y": 1.649,
+      "rmse_px": 1.81,
+      "confidence": 0.592,
+      "n_obs": 24,
+      "traj": [
+        [
+          -14.4948,
+          2.6327
+        ],
+        [
+          -13.372,
+          2.5706
+        ],
+        [
+          -12.2744,
+          2.51
+        ],
+        [
+          -11.2009,
+          2.4506
+        ],
+        [
+          -10.1505,
+          2.3926
+        ],
+        [
+          -9.1221,
+          2.3357
+        ],
+        [
+          -8.1148,
+          2.28
+        ],
+        [
+          -7.1277,
+          2.2254
+        ],
+        [
+          -6.1601,
+          2.172
+        ],
+        [
+          -5.2112,
+          2.1195
+        ],
+        [
+          -4.2803,
+          2.068
+        ],
+        [
+          -3.3669,
+          2.0175
+        ],
+        [
+          -2.4702,
+          1.968
+        ],
+        [
+          -1.5899,
+          1.9193
+        ],
+        [
+          -0.7252,
+          1.8715
+        ],
+        [
+          0.1241,
+          1.8245
+        ],
+        [
+          0.9587,
+          1.7784
+        ],
+        [
+          1.7788,
+          1.7331
+        ],
+        [
+          2.5848,
+          1.6885
+        ],
+        [
+          3.2993,
+          1.649
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "hit_frame": 405,
+      "hitter": "far",
+      "type": "backhand",
+      "speed_hit_kmh": 63.4,
+      "speed_pre_land_kmh": 49.9,
+      "speed_avg_kmh": 53.9,
+      "landing_x": -10.7967,
+      "landing_y": 1.0828,
+      "rmse_px": 1.83,
+      "confidence": 0.587,
+      "n_obs": 31,
+      "traj": [
+        [
+          4.554,
+          1.1971
+        ],
+        [
+          3.7024,
+          1.1907
+        ],
+        [
+          2.8657,
+          1.1845
+        ],
+        [
+          2.0431,
+          1.1784
+        ],
+        [
+          1.2342,
+          1.1724
+        ],
+        [
+          0.4384,
+          1.1664
+        ],
+        [
+          -0.3446,
+          1.1606
+        ],
+        [
+          -1.1153,
+          1.1549
+        ],
+        [
+          -1.8742,
+          1.1492
+        ],
+        [
+          -2.6215,
+          1.1437
+        ],
+        [
+          -3.3576,
+          1.1382
+        ],
+        [
+          -4.0829,
+          1.1328
+        ],
+        [
+          -4.7975,
+          1.1274
+        ],
+        [
+          -5.5017,
+          1.1222
+        ],
+        [
+          -6.1959,
+          1.117
+        ],
+        [
+          -6.8801,
+          1.1119
+        ],
+        [
+          -7.5547,
+          1.1069
+        ],
+        [
+          -8.2198,
+          1.102
+        ],
+        [
+          -8.8755,
+          1.0971
+        ],
+        [
+          -9.522,
+          1.0923
+        ],
+        [
+          -10.1595,
+          1.0875
+        ],
+        [
+          -10.7881,
+          1.0828
+        ],
+        [
+          -10.7967,
+          1.0828
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "hit_frame": 487,
+      "hitter": "far",
+      "type": "backhand",
+      "speed_hit_kmh": 84.0,
+      "speed_pre_land_kmh": 63.4,
+      "speed_avg_kmh": 71.2,
+      "landing_x": -10.158,
+      "landing_y": -0.0924,
+      "rmse_px": 1.83,
+      "confidence": 0.588,
+      "n_obs": 23,
+      "traj": [
+        [
+          6.016,
+          0.4686
+        ],
+        [
+          4.8701,
+          0.4289
+        ],
+        [
+          3.7504,
+          0.39
+        ],
+        [
+          2.6556,
+          0.3521
+        ],
+        [
+          1.5848,
+          0.3149
+        ],
+        [
+          0.5368,
+          0.2786
+        ],
+        [
+          -0.4894,
+          0.243
+        ],
+        [
+          -1.4945,
+          0.2081
+        ],
+        [
+          -2.4795,
+          0.1739
+        ],
+        [
+          -3.445,
+          0.1404
+        ],
+        [
+          -4.3919,
+          0.1076
+        ],
+        [
+          -5.3207,
+          0.0754
+        ],
+        [
+          -6.2321,
+          0.0438
+        ],
+        [
+          -7.1266,
+          0.0127
+        ],
+        [
+          -8.0048,
+          -0.0177
+        ],
+        [
+          -8.8672,
+          -0.0476
+        ],
+        [
+          -9.7142,
+          -0.077
+        ],
+        [
+          -10.158,
+          -0.0924
+        ]
+      ]
+    }
+  ]
+};
+const svg = document.getElementById('court');
+const L = 11.885, S = 4.115, D = 5.485, SL = 6.40;
+const scale = Math.min(342 / (2 * D), 438 / (2 * L));
+const cx = 183, cy = 233;
+const P = (x, y) => [cx - y * scale, cy - x * scale];
+const fmt = n => Number(n).toFixed(1);
+let selected = DATA.shots[0].id;
+let showTraj = true, showHeat = false;
+
+function line(x1, y1, x2, y2, cls, width, dash) {
+  const a = P(x1, y1), b = P(x2, y2);
+  return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ` +
+         `stroke="${cls}" stroke-width="${width}" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
+}
+function draw() {
+  let s = '';
+  // 网格 1m
+  for (let y = -D; y <= D + 0.01; y += 1)
+    s += line(-L, y, L, y, '#dfe5ed', 0.7);
+  for (let x = -L; x <= L + 0.01; x += 1)
+    s += line(x, -D, x, D, '#dfe5ed', 0.7);
+  // 双打外框、单打边线、发球线、中线
+  s += line(-L, -D, L, -D, '#374151', 2) + line(-L, D, L, D, '#374151', 2);
+  s += line(-L, -D, -L, D, '#374151', 2) + line(L, -D, L, D, '#374151', 2);
+  s += line(-L, -S, L, -S, '#9ca3af', 1.2) + line(-L, S, L, S, '#9ca3af', 1.2);
+  s += line(-SL, -D, -SL, D, '#9ca3af', 1.2) + line(SL, -D, SL, D, '#9ca3af', 1.2);
+  s += line(-SL, 0, SL, 0, '#9ca3af', 1.2);
+  // 球网
+  s += line(0, -D - 0.3, 0, D + 0.3, '#111827', 3.2);
+
+  // 热力图
+  if (showHeat) {
+    for (const shot of DATA.shots) {
+      const p = P(shot.landing_x, shot.landing_y);
+      s += `<circle cx="${p[0]}" cy="${p[1]}" r="20" fill="#f59e0b" opacity="0.12"/>`;
+    }
+  }
+  // 轨迹
+  if (showTraj) {
+    for (const shot of DATA.shots) {
+      const on = shot.id === selected;
+      const color = shot.hitter === 'near' ? '#2f6fed' : '#0aa6a0';
+      const pts = shot.traj.map(q => P(q[0], q[1]).map(v => v.toFixed(1)).join(',')).join(' ');
+      s += `<polyline points="${pts}" fill="none" stroke="${color}" ` +
+           `stroke-width="${on ? 3 : 1.4}" opacity="${on ? 0.9 : 0.42}" ` +
+           `stroke-linejoin="round" ${on ? '' : 'data-dim="1"'} />`;
+    }
+  }
+  // 落点
+  for (const shot of DATA.shots) {
+    const p = P(shot.landing_x, shot.landing_y);
+    const on = shot.id === selected;
+    const color = shot.hitter === 'near' ? '#2f6fed' : '#0aa6a0';
+    if (on) s += `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="none" stroke="#f59e0b" stroke-width="2"/>`;
+    s += `<circle class="landing" data-id="${shot.id}" cx="${p[0]}" cy="${p[1]}" ` +
+         `r="${on ? 6.5 : 4.5}" fill="${color}" stroke="#fff" stroke-width="1.4" ` +
+         `style="cursor:pointer"/>`;
+  }
+  // 标注
+  s += `<text x="${cx + 8}" y="${P(0,0)[1] - 6}" font-size="10" fill="#6b7280">网</text>`;
+  s += `<text x="${cx + 8}" y="${P(L,0)[1] + 4}" font-size="10" fill="#9ca3af">远端底线</text>`;
+  s += `<text x="${cx + 8}" y="${P(-L,0)[1] + 4}" font-size="10" fill="#9ca3af">近端底线</text>`;
+  svg.innerHTML = s;
+  svg.querySelectorAll('.landing').forEach(el => {
+    el.addEventListener('click', () => select(Number(el.dataset.id)));
+  });
+}
+
+function select(id) {
+  selected = id;
+  const shot = DATA.shots.find(x => x.id === id);
+  document.getElementById('shotTitle').textContent =
+    `第 ${shot.id} 拍 · ${shot.hitter === 'near' ? '正手' : '反手'}`;
+  document.getElementById('conf').textContent = `置信度 ${Math.round(shot.confidence * 100)}%`;
+  document.getElementById('vHit').textContent = Math.round(shot.speed_hit_kmh);
+  document.getElementById('vPre').textContent = Math.round(shot.speed_pre_land_kmh);
+  document.getElementById('vAvg').textContent = Math.round(shot.speed_avg_kmh);
+  document.getElementById('landing').textContent =
+    `落点 X ${fmt(shot.landing_x)} / Y ${fmt(shot.landing_y)} m`;
+  document.getElementById('rmse').textContent = `RMSE ${fmt(shot.rmse_px)} px`;
+  draw();
+}
+
+document.getElementById('trajToggle').addEventListener('change', e => {
+  showTraj = e.target.checked; draw();
+});
+document.getElementById('heatToggle').addEventListener('change', e => {
+  showHeat = e.target.checked; draw();
+});
+draw();
+select(DATA.shots[0].id);
+</script>
+</body>
+</html>

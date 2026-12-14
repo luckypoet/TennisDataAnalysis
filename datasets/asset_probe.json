@@ -1,0 +1,88 @@
+{
+  "source": "E:\\网球\\app开发素材\\德约科维奇训练.mp4",
+  "size_bytes": 164863622,
+  "size_mb": 157.2,
+  "codec": "h264",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30.0,
+  "frame_count": 5856,
+  "duration_s": 195.2,
+  "duration_min": 3.25,
+  "bitrate_kbps": 6756.7,
+  "pixels_per_frame": 2073600,
+  "frames": [
+    {
+      "fraction": 0.0,
+      "frame_index": 0,
+      "time_s": 0.0,
+      "file": "datasets/probe_frames/frame_0.00_000000.jpg"
+    },
+    {
+      "fraction": 0.05,
+      "frame_index": 293,
+      "time_s": 9.77,
+      "file": "datasets/probe_frames/frame_0.05_000293.jpg"
+    },
+    {
+      "fraction": 0.1,
+      "frame_index": 586,
+      "time_s": 19.53,
+      "file": "datasets/probe_frames/frame_0.10_000586.jpg"
+    },
+    {
+      "fraction": 0.2,
+      "frame_index": 1171,
+      "time_s": 39.03,
+      "file": "datasets/probe_frames/frame_0.20_001171.jpg"
+    },
+    {
+      "fraction": 0.3,
+      "frame_index": 1756,
+      "time_s": 58.53,
+      "file": "datasets/probe_frames/frame_0.30_001756.jpg"
+    },
+    {
+      "fraction": 0.4,
+      "frame_index": 2342,
+      "time_s": 78.07,
+      "file": "datasets/probe_frames/frame_0.40_002342.jpg"
+    },
+    {
+      "fraction": 0.5,
+      "frame_index": 2928,
+      "time_s": 97.6,
+      "file": "datasets/probe_frames/frame_0.50_002928.jpg"
+    },
+    {
+      "fraction": 0.6,
+      "frame_index": 3513,
+      "time_s": 117.1,
+      "file": "datasets/probe_frames/frame_0.60_003513.jpg"
+    },
+    {
+      "fraction": 0.7,
+      "frame_index": 4098,
+      "time_s": 136.6,
+      "file": "datasets/probe_frames/frame_0.70_004098.jpg"
+    },
+    {
+      "fraction": 0.8,
+      "frame_index": 4684,
+      "time_s": 156.13,
+      "file": "datasets/probe_frames/frame_0.80_004684.jpg"
+    },
+    {
+      "fraction": 0.9,
+      "frame_index": 5270,
+      "time_s": 175.67,
+      "file": "datasets/probe_frames/frame_0.90_005270.jpg"
+    },
+    {
+      "fraction": 0.98,
+      "frame_index": 5738,
+      "time_s": 191.27,
+      "file": "datasets/probe_frames/frame_0.98_005738.jpg"
+    }
+  ]
+}

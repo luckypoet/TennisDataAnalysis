@@ -1,0 +1,2562 @@
+{
+  "generated_at": "2026-12-14T09:54:04",
+  "synthetic": true,
+  "intrinsics": {
+    "fx": 1400.0,
+    "fy": 1400.0,
+    "cx": 960.0,
+    "cy": 540.0,
+    "k1": -0.02,
+    "k2": 0.004,
+    "p1": 0.0002,
+    "p2": -0.0001
+  },
+  "fps": 60.0,
+  "noise_profiles": {
+    "clean": {
+      "obs": 0.3,
+      "kp": 0.5,
+      "outlier": 0.0
+    },
+    "typical": {
+      "obs": 0.6,
+      "kp": 1.0,
+      "outlier": 0.05
+    },
+    "noisy": {
+      "obs": 1.0,
+      "kp": 2.0,
+      "outlier": 0.12
+    }
+  },
+  "camera_profiles": {
+    "standard": {
+      "C": [
+        -15.0,
+        0.0,
+        1.8
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.9
+      ]
+    },
+    "lateral": {
+      "C": [
+        -14.0,
+        -3.5,
+        1.6
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.9
+      ]
+    },
+    "high": {
+      "C": [
+        -16.0,
+        1.5,
+        2.4
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.8
+      ]
+    },
+    "low": {
+      "C": [
+        -13.0,
+        2.5,
+        1.3
+      ],
+      "target": [
+        2.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "elapsed_s": 109.0,
+  "statistics": {
+    "standard/clean": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 0.57,
+        "median": 0.01,
+        "p90": 1.23,
+        "max": 1.23
+      },
+      "err_speed_pre_kmh": {
+        "mean": 0.37,
+        "median": 0.02,
+        "p90": 0.8,
+        "max": 0.8
+      },
+      "err_speed_avg_kmh": {
+        "mean": 0.468,
+        "median": 0.01,
+        "p90": 1.1,
+        "max": 1.1
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.043,
+        "median": 0.012,
+        "p90": 0.081,
+        "max": 0.081
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.003,
+        "median": 0.0,
+        "p90": 0.01,
+        "max": 0.01
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.043,
+        "median": 0.012,
+        "p90": 0.081,
+        "max": 0.081
+      },
+      "fit_rmse_px": {
+        "mean": 0.401,
+        "median": 0.403,
+        "p90": 0.425,
+        "max": 0.425
+      },
+      "calib_rmse_px": {
+        "mean": 0.632,
+        "median": 0.598,
+        "p90": 0.694,
+        "max": 0.694
+      },
+      "confidence": {
+        "mean": 0.843,
+        "median": 0.842,
+        "p90": 0.851,
+        "max": 0.851
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 1.13,
+          "landing_long_abs_mean_m": 0.078,
+          "landing_lat_abs_mean_m": 0.005
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.01,
+          "landing_long_abs_mean_m": 0.007,
+          "landing_lat_abs_mean_m": 0.001
+        }
+      }
+    },
+    "standard/typical": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 1.255,
+        "median": 0.34,
+        "p90": 4.28,
+        "max": 4.28
+      },
+      "err_speed_pre_kmh": {
+        "mean": 0.75,
+        "median": 0.15,
+        "p90": 2.54,
+        "max": 2.54
+      },
+      "err_speed_avg_kmh": {
+        "mean": 0.922,
+        "median": 0.19,
+        "p90": 3.17,
+        "max": 3.17
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.128,
+        "median": 0.006,
+        "p90": 0.37,
+        "max": 0.37
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.017,
+        "median": 0.009,
+        "p90": 0.047,
+        "max": 0.047
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.131,
+        "median": 0.01,
+        "p90": 0.373,
+        "max": 0.373
+      },
+      "fit_rmse_px": {
+        "mean": 0.793,
+        "median": 0.821,
+        "p90": 0.843,
+        "max": 0.843
+      },
+      "calib_rmse_px": {
+        "mean": 1.096,
+        "median": 1.041,
+        "p90": 1.172,
+        "max": 1.172
+      },
+      "confidence": {
+        "mean": 0.737,
+        "median": 0.728,
+        "p90": 0.764,
+        "max": 0.764
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 2.31,
+          "landing_long_abs_mean_m": 0.186,
+          "landing_lat_abs_mean_m": 0.028
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.2,
+          "landing_long_abs_mean_m": 0.069,
+          "landing_lat_abs_mean_m": 0.007
+        }
+      }
+    },
+    "standard/noisy": {
+      "total": 4,
+      "converged": 3,
+      "success_rate": 0.75,
+      "err_speed_out_kmh": {
+        "mean": 4.567,
+        "median": 5.22,
+        "p90": 8.26,
+        "max": 8.26
+      },
+      "err_speed_pre_kmh": {
+        "mean": 3.307,
+        "median": 3.66,
+        "p90": 5.88,
+        "max": 5.88
+      },
+      "err_speed_avg_kmh": {
+        "mean": 3.65,
+        "median": 3.96,
+        "p90": 6.65,
+        "max": 6.65
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.28,
+        "median": 0.257,
+        "p90": 0.464,
+        "max": 0.464
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.04,
+        "median": 0.029,
+        "p90": 0.062,
+        "max": 0.062
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.284,
+        "median": 0.259,
+        "p90": 0.468,
+        "max": 0.468
+      },
+      "fit_rmse_px": {
+        "mean": 1.433,
+        "median": 1.39,
+        "p90": 1.53,
+        "max": 1.53
+      },
+      "calib_rmse_px": {
+        "mean": 1.26,
+        "median": 1.339,
+        "p90": 1.358,
+        "max": 1.358
+      },
+      "confidence": {
+        "mean": 0.564,
+        "median": 0.568,
+        "p90": 0.57,
+        "max": 0.57
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 6.74,
+          "landing_long_abs_mean_m": 0.361,
+          "landing_lat_abs_mean_m": 0.045
+        },
+        "groundstroke": {
+          "n": 1,
+          "speed_abs_mean_kmh": 0.22,
+          "landing_long_abs_mean_m": 0.12,
+          "landing_lat_abs_mean_m": 0.029
+        }
+      }
+    },
+    "lateral/clean": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 0.833,
+        "median": 0.17,
+        "p90": 1.83,
+        "max": 1.83
+      },
+      "err_speed_pre_kmh": {
+        "mean": 0.48,
+        "median": 0.07,
+        "p90": 1.11,
+        "max": 1.11
+      },
+      "err_speed_avg_kmh": {
+        "mean": 0.598,
+        "median": 0.12,
+        "p90": 1.35,
+        "max": 1.35
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.077,
+        "median": 0.036,
+        "p90": 0.142,
+        "max": 0.142
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.02,
+        "median": 0.008,
+        "p90": 0.052,
+        "max": 0.052
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.081,
+        "median": 0.04,
+        "p90": 0.151,
+        "max": 0.151
+      },
+      "fit_rmse_px": {
+        "mean": 0.447,
+        "median": 0.445,
+        "p90": 0.471,
+        "max": 0.471
+      },
+      "calib_rmse_px": {
+        "mean": 0.652,
+        "median": 0.629,
+        "p90": 0.733,
+        "max": 0.733
+      },
+      "confidence": {
+        "mean": 0.833,
+        "median": 0.831,
+        "p90": 0.842,
+        "max": 0.842
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 1.52,
+          "landing_long_abs_mean_m": 0.122,
+          "landing_lat_abs_mean_m": 0.03
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.15,
+          "landing_long_abs_mean_m": 0.033,
+          "landing_lat_abs_mean_m": 0.01
+        }
+      }
+    },
+    "lateral/typical": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 1.885,
+        "median": 0.22,
+        "p90": 4.94,
+        "max": 4.94
+      },
+      "err_speed_pre_kmh": {
+        "mean": 1.177,
+        "median": 0.09,
+        "p90": 2.97,
+        "max": 2.97
+      },
+      "err_speed_avg_kmh": {
+        "mean": 1.465,
+        "median": 0.12,
+        "p90": 3.8,
+        "max": 3.8
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.129,
+        "median": 0.055,
+        "p90": 0.331,
+        "max": 0.331
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.021,
+        "median": 0.016,
+        "p90": 0.041,
+        "max": 0.041
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.131,
+        "median": 0.057,
+        "p90": 0.332,
+        "max": 0.332
+      },
+      "fit_rmse_px": {
+        "mean": 0.798,
+        "median": 0.777,
+        "p90": 0.855,
+        "max": 0.855
+      },
+      "calib_rmse_px": {
+        "mean": 1.065,
+        "median": 0.992,
+        "p90": 1.231,
+        "max": 1.231
+      },
+      "confidence": {
+        "mean": 0.737,
+        "median": 0.736,
+        "p90": 0.745,
+        "max": 0.745
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 3.64,
+          "landing_long_abs_mean_m": 0.224,
+          "landing_lat_abs_mean_m": 0.034
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.14,
+          "landing_long_abs_mean_m": 0.034,
+          "landing_lat_abs_mean_m": 0.008
+        }
+      }
+    },
+    "lateral/noisy": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 3.198,
+        "median": 0.53,
+        "p90": 10.72,
+        "max": 10.72
+      },
+      "err_speed_pre_kmh": {
+        "mean": 2.19,
+        "median": 0.26,
+        "p90": 7.28,
+        "max": 7.28
+      },
+      "err_speed_avg_kmh": {
+        "mean": 2.503,
+        "median": 0.37,
+        "p90": 8.38,
+        "max": 8.38
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.181,
+        "median": 0.07,
+        "p90": 0.534,
+        "max": 0.534
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.074,
+        "median": 0.022,
+        "p90": 0.222,
+        "max": 0.222
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.197,
+        "median": 0.072,
+        "p90": 0.578,
+        "max": 0.578
+      },
+      "fit_rmse_px": {
+        "mean": 1.347,
+        "median": 1.322,
+        "p90": 1.432,
+        "max": 1.432
+      },
+      "calib_rmse_px": {
+        "mean": 1.39,
+        "median": 1.362,
+        "p90": 1.744,
+        "max": 1.744
+      },
+      "confidence": {
+        "mean": 0.586,
+        "median": 0.573,
+        "p90": 0.622,
+        "max": 0.622
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 5.95,
+          "landing_long_abs_mean_m": 0.274,
+          "landing_lat_abs_mean_m": 0.122
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.45,
+          "landing_long_abs_mean_m": 0.089,
+          "landing_lat_abs_mean_m": 0.026
+        }
+      }
+    },
+    "high/clean": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 0.235,
+        "median": 0.07,
+        "p90": 0.52,
+        "max": 0.52
+      },
+      "err_speed_pre_kmh": {
+        "mean": 0.155,
+        "median": 0.03,
+        "p90": 0.3,
+        "max": 0.3
+      },
+      "err_speed_avg_kmh": {
+        "mean": 0.237,
+        "median": 0.07,
+        "p90": 0.57,
+        "max": 0.57
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.013,
+        "median": 0.005,
+        "p90": 0.032,
+        "max": 0.032
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.003,
+        "median": 0.002,
+        "p90": 0.005,
+        "max": 0.005
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.013,
+        "median": 0.005,
+        "p90": 0.032,
+        "max": 0.032
+      },
+      "fit_rmse_px": {
+        "mean": 0.419,
+        "median": 0.432,
+        "p90": 0.438,
+        "max": 0.438
+      },
+      "calib_rmse_px": {
+        "mean": 0.642,
+        "median": 0.577,
+        "p90": 0.732,
+        "max": 0.732
+      },
+      "confidence": {
+        "mean": 0.839,
+        "median": 0.832,
+        "p90": 0.853,
+        "max": 0.853
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.43,
+          "landing_long_abs_mean_m": 0.018,
+          "landing_lat_abs_mean_m": 0.004
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.04,
+          "landing_long_abs_mean_m": 0.009,
+          "landing_lat_abs_mean_m": 0.002
+        }
+      }
+    },
+    "high/typical": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 2.205,
+        "median": 0.23,
+        "p90": 5.69,
+        "max": 5.69
+      },
+      "err_speed_pre_kmh": {
+        "mean": 1.532,
+        "median": 0.14,
+        "p90": 3.89,
+        "max": 3.89
+      },
+      "err_speed_avg_kmh": {
+        "mean": 1.788,
+        "median": 0.25,
+        "p90": 4.58,
+        "max": 4.58
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.108,
+        "median": 0.02,
+        "p90": 0.306,
+        "max": 0.306
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.022,
+        "median": 0.007,
+        "p90": 0.041,
+        "max": 0.041
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.112,
+        "median": 0.021,
+        "p90": 0.308,
+        "max": 0.308
+      },
+      "fit_rmse_px": {
+        "mean": 0.832,
+        "median": 0.831,
+        "p90": 0.901,
+        "max": 0.901
+      },
+      "calib_rmse_px": {
+        "mean": 1.174,
+        "median": 1.139,
+        "p90": 1.528,
+        "max": 1.528
+      },
+      "confidence": {
+        "mean": 0.724,
+        "median": 0.71,
+        "p90": 0.754,
+        "max": 0.754
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 4.24,
+          "landing_long_abs_mean_m": 0.206,
+          "landing_lat_abs_mean_m": 0.039
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.17,
+          "landing_long_abs_mean_m": 0.01,
+          "landing_lat_abs_mean_m": 0.005
+        }
+      }
+    },
+    "high/noisy": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 4.97,
+        "median": 2.2,
+        "p90": 12.38,
+        "max": 12.38
+      },
+      "err_speed_pre_kmh": {
+        "mean": 3.45,
+        "median": 1.01,
+        "p90": 9.17,
+        "max": 9.17
+      },
+      "err_speed_avg_kmh": {
+        "mean": 4.035,
+        "median": 1.57,
+        "p90": 10.21,
+        "max": 10.21
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.366,
+        "median": 0.258,
+        "p90": 0.713,
+        "max": 0.713
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.033,
+        "median": 0.017,
+        "p90": 0.065,
+        "max": 0.065
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.367,
+        "median": 0.259,
+        "p90": 0.716,
+        "max": 0.716
+      },
+      "fit_rmse_px": {
+        "mean": 1.153,
+        "median": 1.126,
+        "p90": 1.24,
+        "max": 1.24
+      },
+      "calib_rmse_px": {
+        "mean": 1.422,
+        "median": 1.377,
+        "p90": 1.644,
+        "max": 1.644
+      },
+      "confidence": {
+        "mean": 0.627,
+        "median": 0.625,
+        "p90": 0.641,
+        "max": 0.641
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 8.65,
+          "landing_long_abs_mean_m": 0.485,
+          "landing_lat_abs_mean_m": 0.041
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 1.29,
+          "landing_long_abs_mean_m": 0.246,
+          "landing_lat_abs_mean_m": 0.025
+        }
+      }
+    },
+    "low/clean": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 1.6,
+        "median": 0.06,
+        "p90": 6.16,
+        "max": 6.16
+      },
+      "err_speed_pre_kmh": {
+        "mean": 1.093,
+        "median": 0.06,
+        "p90": 4.18,
+        "max": 4.18
+      },
+      "err_speed_avg_kmh": {
+        "mean": 1.282,
+        "median": 0.12,
+        "p90": 4.75,
+        "max": 4.75
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.087,
+        "median": 0.015,
+        "p90": 0.303,
+        "max": 0.303
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.025,
+        "median": 0.003,
+        "p90": 0.09,
+        "max": 0.09
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.09,
+        "median": 0.016,
+        "p90": 0.316,
+        "max": 0.316
+      },
+      "fit_rmse_px": {
+        "mean": 0.385,
+        "median": 0.39,
+        "p90": 0.406,
+        "max": 0.406
+      },
+      "calib_rmse_px": {
+        "mean": 0.614,
+        "median": 0.604,
+        "p90": 0.776,
+        "max": 0.776
+      },
+      "confidence": {
+        "mean": 0.846,
+        "median": 0.842,
+        "p90": 0.853,
+        "max": 0.853
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 3.11,
+          "landing_long_abs_mean_m": 0.152,
+          "landing_lat_abs_mean_m": 0.045
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.09,
+          "landing_long_abs_mean_m": 0.021,
+          "landing_lat_abs_mean_m": 0.005
+        }
+      }
+    },
+    "low/typical": {
+      "total": 4,
+      "converged": 4,
+      "success_rate": 1.0,
+      "err_speed_out_kmh": {
+        "mean": 1.353,
+        "median": 0.63,
+        "p90": 3.63,
+        "max": 3.63
+      },
+      "err_speed_pre_kmh": {
+        "mean": 0.84,
+        "median": 0.36,
+        "p90": 2.15,
+        "max": 2.15
+      },
+      "err_speed_avg_kmh": {
+        "mean": 0.945,
+        "median": 0.44,
+        "p90": 2.67,
+        "max": 2.67
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.086,
+        "median": 0.017,
+        "p90": 0.242,
+        "max": 0.242
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.007,
+        "median": 0.005,
+        "p90": 0.013,
+        "max": 0.013
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.086,
+        "median": 0.018,
+        "p90": 0.242,
+        "max": 0.242
+      },
+      "fit_rmse_px": {
+        "mean": 0.784,
+        "median": 0.793,
+        "p90": 0.824,
+        "max": 0.824
+      },
+      "calib_rmse_px": {
+        "mean": 1.265,
+        "median": 1.137,
+        "p90": 1.489,
+        "max": 1.489
+      },
+      "confidence": {
+        "mean": 0.731,
+        "median": 0.721,
+        "p90": 0.755,
+        "max": 0.755
+      },
+      "by_shot": {
+        "serve": {
+          "n": 2,
+          "speed_abs_mean_kmh": 2.29,
+          "landing_long_abs_mean_m": 0.13,
+          "landing_lat_abs_mean_m": 0.008
+        },
+        "groundstroke": {
+          "n": 2,
+          "speed_abs_mean_kmh": 0.41,
+          "landing_long_abs_mean_m": 0.042,
+          "landing_lat_abs_mean_m": 0.007
+        }
+      }
+    },
+    "low/noisy": {
+      "total": 4,
+      "converged": 2,
+      "success_rate": 0.5,
+      "err_speed_out_kmh": {
+        "mean": 0.67,
+        "median": 0.2,
+        "p90": 1.14,
+        "max": 1.14
+      },
+      "err_speed_pre_kmh": {
+        "mean": 0.43,
+        "median": 0.01,
+        "p90": 0.85,
+        "max": 0.85
+      },
+      "err_speed_avg_kmh": {
+        "mean": 0.47,
+        "median": 0.08,
+        "p90": 0.86,
+        "max": 0.86
+      },
+      "err_landing_longitudinal_m": {
+        "mean": 0.038,
+        "median": 0.015,
+        "p90": 0.061,
+        "max": 0.061
+      },
+      "err_landing_lateral_m": {
+        "mean": 0.018,
+        "median": 0.013,
+        "p90": 0.023,
+        "max": 0.023
+      },
+      "err_landing_euclid_m": {
+        "mean": 0.043,
+        "median": 0.02,
+        "p90": 0.065,
+        "max": 0.065
+      },
+      "fit_rmse_px": {
+        "mean": 1.462,
+        "median": 1.369,
+        "p90": 1.554,
+        "max": 1.554
+      },
+      "calib_rmse_px": {
+        "mean": 1.575,
+        "median": 1.335,
+        "p90": 1.815,
+        "max": 1.815
+      },
+      "confidence": {
+        "mean": 0.528,
+        "median": 0.498,
+        "p90": 0.559,
+        "max": 0.559
+      },
+      "by_shot": {
+        "serve": {
+          "n": 1,
+          "speed_abs_mean_kmh": 1.14,
+          "landing_long_abs_mean_m": 0.015,
+          "landing_lat_abs_mean_m": 0.013
+        },
+        "groundstroke": {
+          "n": 1,
+          "speed_abs_mean_kmh": 0.2,
+          "landing_long_abs_mean_m": 0.061,
+          "landing_lat_abs_mean_m": 0.023
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "scenario": "standard",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20261214,
+      "stage": "ok",
+      "elapsed_s": 0.504,
+      "converged": true,
+      "n_obs": 26,
+      "calib_rmse_px": 0.543,
+      "calib_quality": 0.791,
+      "calib_inliers": 16,
+      "cam_c_error_m": 0.008,
+      "cam_R_error_deg": 0.057,
+      "fit_rmse_px": 0.422,
+      "fit_init_index": 0,
+      "fit_iterations": 9,
+      "confidence": 0.842,
+      "truth_speed_out": 170.72,
+      "est_speed_out": 171.75,
+      "err_speed_out_kmh": 1.03,
+      "err_speed_pre_kmh": 0.65,
+      "err_speed_avg_kmh": 0.76,
+      "truth_landing": [
+        5.35,
+        -1.778
+      ],
+      "est_landing": [
+        5.431,
+        -1.787
+      ],
+      "err_landing_longitudinal_m": 0.081,
+      "err_landing_lateral_m": -0.01,
+      "err_landing_euclid_m": 0.081
+    },
+    {
+      "scenario": "standard",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20261215,
+      "stage": "ok",
+      "elapsed_s": 0.431,
+      "converged": true,
+      "n_obs": 23,
+      "calib_rmse_px": 0.598,
+      "calib_quality": 0.784,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.003,
+      "cam_R_error_deg": 0.037,
+      "fit_rmse_px": 0.403,
+      "fit_init_index": 0,
+      "fit_iterations": 9,
+      "confidence": 0.844,
+      "truth_speed_out": 175.86,
+      "est_speed_out": 177.1,
+      "err_speed_out_kmh": 1.23,
+      "err_speed_pre_kmh": 0.8,
+      "err_speed_avg_kmh": 1.1,
+      "truth_landing": [
+        3.95,
+        0.925
+      ],
+      "est_landing": [
+        4.024,
+        0.925
+      ],
+      "err_landing_longitudinal_m": 0.075,
+      "err_landing_lateral_m": -0.0,
+      "err_landing_euclid_m": 0.075
+    },
+    {
+      "scenario": "standard",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20261315,
+      "stage": "ok",
+      "elapsed_s": 0.913,
+      "converged": true,
+      "n_obs": 69,
+      "calib_rmse_px": 0.694,
+      "calib_quality": 0.771,
+      "calib_inliers": 21,
+      "cam_c_error_m": 0.001,
+      "cam_R_error_deg": 0.014,
+      "fit_rmse_px": 0.425,
+      "fit_init_index": 0,
+      "fit_iterations": 6,
+      "confidence": 0.836,
+      "truth_speed_out": 83.56,
+      "est_speed_out": 83.55,
+      "err_speed_out_kmh": -0.01,
+      "err_speed_pre_kmh": -0.01,
+      "err_speed_avg_kmh": 0.01,
+      "truth_landing": [
+        10.207,
+        0.929
+      ],
+      "est_landing": [
+        10.21,
+        0.929
+      ],
+      "err_landing_longitudinal_m": 0.003,
+      "err_landing_lateral_m": 0.0,
+      "err_landing_euclid_m": 0.003
+    },
+    {
+      "scenario": "standard",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20261316,
+      "stage": "ok",
+      "elapsed_s": 0.799,
+      "converged": true,
+      "n_obs": 48,
+      "calib_rmse_px": 0.692,
+      "calib_quality": 0.772,
+      "calib_inliers": 18,
+      "cam_c_error_m": 0.004,
+      "cam_R_error_deg": 0.032,
+      "fit_rmse_px": 0.356,
+      "fit_init_index": 0,
+      "fit_iterations": 8,
+      "confidence": 0.851,
+      "truth_speed_out": 100.03,
+      "est_speed_out": 100.04,
+      "err_speed_out_kmh": 0.01,
+      "err_speed_pre_kmh": -0.02,
+      "err_speed_avg_kmh": -0.0,
+      "truth_landing": [
+        7.786,
+        -0.788
+      ],
+      "est_landing": [
+        7.798,
+        -0.786
+      ],
+      "err_landing_longitudinal_m": 0.012,
+      "err_landing_lateral_m": 0.002,
+      "err_landing_euclid_m": 0.012
+    },
+    {
+      "scenario": "standard",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20261416,
+      "stage": "ok",
+      "elapsed_s": 1.409,
+      "converged": true,
+      "n_obs": 27,
+      "calib_rmse_px": 1.172,
+      "calib_quality": 0.708,
+      "calib_inliers": 13,
+      "cam_c_error_m": 0.017,
+      "cam_R_error_deg": 0.166,
+      "fit_rmse_px": 0.843,
+      "fit_init_index": 0,
+      "fit_iterations": 10,
+      "confidence": 0.723,
+      "truth_speed_out": 163.32,
+      "est_speed_out": 159.04,
+      "err_speed_out_kmh": -4.28,
+      "err_speed_pre_kmh": -2.54,
+      "err_speed_avg_kmh": -3.17,
+      "truth_landing": [
+        5.442,
+        2.083
+      ],
+      "est_landing": [
+        5.071,
+        2.035
+      ],
+      "err_landing_longitudinal_m": -0.37,
+      "err_landing_lateral_m": -0.047,
+      "err_landing_euclid_m": 0.373
+    },
+    {
+      "scenario": "standard",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20261417,
+      "stage": "ok",
+      "elapsed_s": 1.222,
+      "converged": true,
+      "n_obs": 23,
+      "calib_rmse_px": 1.041,
+      "calib_quality": 0.725,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.012,
+      "cam_R_error_deg": 0.102,
+      "fit_rmse_px": 0.822,
+      "fit_init_index": 2,
+      "fit_iterations": 13,
+      "confidence": 0.733,
+      "truth_speed_out": 177.48,
+      "est_speed_out": 177.82,
+      "err_speed_out_kmh": 0.34,
+      "err_speed_pre_kmh": 0.29,
+      "err_speed_avg_kmh": 0.33,
+      "truth_landing": [
+        4.452,
+        -1.003
+      ],
+      "est_landing": [
+        4.449,
+        -0.994
+      ],
+      "err_landing_longitudinal_m": -0.003,
+      "err_landing_lateral_m": 0.009,
+      "err_landing_euclid_m": 0.01
+    },
+    {
+      "scenario": "standard",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20261517,
+      "stage": "ok",
+      "elapsed_s": 5.408,
+      "converged": true,
+      "n_obs": 71,
+      "calib_rmse_px": 1.162,
+      "calib_quality": 0.709,
+      "calib_inliers": 13,
+      "cam_c_error_m": 0.018,
+      "cam_R_error_deg": 0.244,
+      "fit_rmse_px": 0.821,
+      "fit_init_index": 0,
+      "fit_iterations": 6,
+      "confidence": 0.728,
+      "truth_speed_out": 80.06,
+      "est_speed_out": 80.08,
+      "err_speed_out_kmh": 0.02,
+      "err_speed_pre_kmh": -0.02,
+      "err_speed_avg_kmh": 0.0,
+      "truth_landing": [
+        9.599,
+        -2.325
+      ],
+      "est_landing": [
+        9.605,
+        -2.33
+      ],
+      "err_landing_longitudinal_m": 0.006,
+      "err_landing_lateral_m": -0.005,
+      "err_landing_euclid_m": 0.008
+    },
+    {
+      "scenario": "standard",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20261518,
+      "stage": "ok",
+      "elapsed_s": 3.906,
+      "converged": true,
+      "n_obs": 49,
+      "calib_rmse_px": 1.01,
+      "calib_quality": 0.729,
+      "calib_inliers": 16,
+      "cam_c_error_m": 0.008,
+      "cam_R_error_deg": 0.073,
+      "fit_rmse_px": 0.687,
+      "fit_init_index": 0,
+      "fit_iterations": 11,
+      "confidence": 0.764,
+      "truth_speed_out": 100.44,
+      "est_speed_out": 100.07,
+      "err_speed_out_kmh": -0.38,
+      "err_speed_pre_kmh": -0.15,
+      "err_speed_avg_kmh": -0.19,
+      "truth_landing": [
+        8.048,
+        -2.216
+      ],
+      "est_landing": [
+        7.916,
+        -2.207
+      ],
+      "err_landing_longitudinal_m": -0.132,
+      "err_landing_lateral_m": 0.009,
+      "err_landing_euclid_m": 0.132
+    },
+    {
+      "scenario": "standard",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20261618,
+      "stage": "ok",
+      "elapsed_s": 1.479,
+      "converged": true,
+      "n_obs": 24,
+      "calib_rmse_px": 1.358,
+      "calib_quality": 0.658,
+      "calib_inliers": 11,
+      "cam_c_error_m": 0.069,
+      "cam_R_error_deg": 0.257,
+      "fit_rmse_px": 1.53,
+      "fit_init_index": 0,
+      "fit_iterations": 13,
+      "confidence": 0.553,
+      "truth_speed_out": 171.75,
+      "est_speed_out": 176.97,
+      "err_speed_out_kmh": 5.22,
+      "err_speed_pre_kmh": 3.66,
+      "err_speed_avg_kmh": 3.96,
+      "truth_landing": [
+        4.647,
+        -0.004
+      ],
+      "est_landing": [
+        4.904,
+        -0.032
+      ],
+      "err_landing_longitudinal_m": 0.257,
+      "err_landing_lateral_m": -0.028,
+      "err_landing_euclid_m": 0.259
+    },
+    {
+      "scenario": "standard",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20261619,
+      "stage": "ok",
+      "elapsed_s": 1.3,
+      "converged": true,
+      "n_obs": 21,
+      "calib_rmse_px": 1.082,
+      "calib_quality": 0.595,
+      "calib_inliers": 7,
+      "cam_c_error_m": 0.093,
+      "cam_R_error_deg": 0.829,
+      "fit_rmse_px": 1.38,
+      "fit_init_index": 0,
+      "fit_iterations": 11,
+      "confidence": 0.568,
+      "truth_speed_out": 178.65,
+      "est_speed_out": 170.39,
+      "err_speed_out_kmh": -8.26,
+      "err_speed_pre_kmh": -5.88,
+      "err_speed_avg_kmh": -6.65,
+      "truth_landing": [
+        3.419,
+        0.996
+      ],
+      "est_landing": [
+        2.954,
+        0.934
+      ],
+      "err_landing_longitudinal_m": -0.464,
+      "err_landing_lateral_m": -0.062,
+      "err_landing_euclid_m": 0.468
+    },
+    {
+      "scenario": "standard",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20261719,
+      "stage": "calibration",
+      "converged": false
+    },
+    {
+      "scenario": "standard",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20261720,
+      "stage": "ok",
+      "elapsed_s": 5.182,
+      "converged": true,
+      "n_obs": 48,
+      "calib_rmse_px": 1.339,
+      "calib_quality": 0.61,
+      "calib_inliers": 9,
+      "cam_c_error_m": 0.036,
+      "cam_R_error_deg": 0.356,
+      "fit_rmse_px": 1.39,
+      "fit_init_index": 2,
+      "fit_iterations": 15,
+      "confidence": 0.57,
+      "truth_speed_out": 100.24,
+      "est_speed_out": 100.47,
+      "err_speed_out_kmh": 0.22,
+      "err_speed_pre_kmh": 0.38,
+      "err_speed_avg_kmh": 0.34,
+      "truth_landing": [
+        7.507,
+        -2.429
+      ],
+      "est_landing": [
+        7.386,
+        -2.4
+      ],
+      "err_landing_longitudinal_m": -0.12,
+      "err_landing_lateral_m": 0.029,
+      "err_landing_euclid_m": 0.124
+    },
+    {
+      "scenario": "lateral",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20261820,
+      "stage": "ok",
+      "elapsed_s": 0.682,
+      "converged": true,
+      "n_obs": 28,
+      "calib_rmse_px": 0.634,
+      "calib_quality": 0.78,
+      "calib_inliers": 19,
+      "cam_c_error_m": 0.0,
+      "cam_R_error_deg": 0.03,
+      "fit_rmse_px": 0.457,
+      "fit_init_index": 0,
+      "fit_iterations": 12,
+      "confidence": 0.831,
+      "truth_speed_out": 159.2,
+      "est_speed_out": 157.38,
+      "err_speed_out_kmh": -1.83,
+      "err_speed_pre_kmh": -1.11,
+      "err_speed_avg_kmh": -1.35,
+      "truth_landing": [
+        5.725,
+        2.592
+      ],
+      "est_landing": [
+        5.583,
+        2.54
+      ],
+      "err_landing_longitudinal_m": -0.142,
+      "err_landing_lateral_m": -0.052,
+      "err_landing_euclid_m": 0.151
+    },
+    {
+      "scenario": "lateral",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20261821,
+      "stage": "ok",
+      "elapsed_s": 0.614,
+      "converged": true,
+      "n_obs": 29,
+      "calib_rmse_px": 0.733,
+      "calib_quality": 0.767,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.003,
+      "cam_R_error_deg": 0.017,
+      "fit_rmse_px": 0.471,
+      "fit_init_index": 0,
+      "fit_iterations": 11,
+      "confidence": 0.824,
+      "truth_speed_out": 159.32,
+      "est_speed_out": 158.11,
+      "err_speed_out_kmh": -1.21,
+      "err_speed_pre_kmh": -0.7,
+      "err_speed_avg_kmh": -0.82,
+      "truth_landing": [
+        5.602,
+        -3.164
+      ],
+      "est_landing": [
+        5.501,
+        -3.172
+      ],
+      "err_landing_longitudinal_m": -0.102,
+      "err_landing_lateral_m": -0.008,
+      "err_landing_euclid_m": 0.102
+    },
+    {
+      "scenario": "lateral",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20261921,
+      "stage": "ok",
+      "elapsed_s": 0.828,
+      "converged": true,
+      "n_obs": 53,
+      "calib_rmse_px": 0.629,
+      "calib_quality": 0.781,
+      "calib_inliers": 18,
+      "cam_c_error_m": 0.002,
+      "cam_R_error_deg": 0.048,
+      "fit_rmse_px": 0.445,
+      "fit_init_index": 0,
+      "fit_iterations": 7,
+      "confidence": 0.834,
+      "truth_speed_out": 101.02,
+      "est_speed_out": 100.86,
+      "err_speed_out_kmh": -0.17,
+      "err_speed_pre_kmh": -0.07,
+      "err_speed_avg_kmh": -0.12,
+      "truth_landing": [
+        8.687,
+        -3.425
+      ],
+      "est_landing": [
+        8.658,
+        -3.427
+      ],
+      "err_landing_longitudinal_m": -0.029,
+      "err_landing_lateral_m": -0.003,
+      "err_landing_euclid_m": 0.029
+    },
+    {
+      "scenario": "lateral",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20261922,
+      "stage": "ok",
+      "elapsed_s": 0.97,
+      "converged": true,
+      "n_obs": 67,
+      "calib_rmse_px": 0.611,
+      "calib_quality": 0.783,
+      "calib_inliers": 18,
+      "cam_c_error_m": 0.005,
+      "cam_R_error_deg": 0.054,
+      "fit_rmse_px": 0.415,
+      "fit_init_index": 0,
+      "fit_iterations": 7,
+      "confidence": 0.842,
+      "truth_speed_out": 89.99,
+      "est_speed_out": 89.87,
+      "err_speed_out_kmh": -0.12,
+      "err_speed_pre_kmh": -0.04,
+      "err_speed_avg_kmh": -0.1,
+      "truth_landing": [
+        10.878,
+        3.152
+      ],
+      "est_landing": [
+        10.842,
+        3.134
+      ],
+      "err_landing_longitudinal_m": -0.036,
+      "err_landing_lateral_m": -0.017,
+      "err_landing_euclid_m": 0.04
+    },
+    {
+      "scenario": "lateral",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20262022,
+      "stage": "ok",
+      "elapsed_s": 1.458,
+      "converged": true,
+      "n_obs": 24,
+      "calib_rmse_px": 1.051,
+      "calib_quality": 0.724,
+      "calib_inliers": 18,
+      "cam_c_error_m": 0.005,
+      "cam_R_error_deg": 0.052,
+      "fit_rmse_px": 0.855,
+      "fit_init_index": 2,
+      "fit_iterations": 12,
+      "confidence": 0.725,
+      "truth_speed_out": 189.91,
+      "est_speed_out": 184.98,
+      "err_speed_out_kmh": -4.94,
+      "err_speed_pre_kmh": -2.97,
+      "err_speed_avg_kmh": -3.8,
+      "truth_landing": [
+        5.77,
+        -2.367
+      ],
+      "est_landing": [
+        5.439,
+        -2.392
+      ],
+      "err_landing_longitudinal_m": -0.331,
+      "err_landing_lateral_m": -0.026,
+      "err_landing_euclid_m": 0.332
+    },
+    {
+      "scenario": "lateral",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20262023,
+      "stage": "ok",
+      "elapsed_s": 1.488,
+      "converged": true,
+      "n_obs": 23,
+      "calib_rmse_px": 0.992,
+      "calib_quality": 0.732,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.003,
+      "cam_R_error_deg": 0.04,
+      "fit_rmse_px": 0.777,
+      "fit_init_index": 0,
+      "fit_iterations": 13,
+      "confidence": 0.745,
+      "truth_speed_out": 166.64,
+      "est_speed_out": 168.97,
+      "err_speed_out_kmh": 2.33,
+      "err_speed_pre_kmh": 1.62,
+      "err_speed_avg_kmh": 1.91,
+      "truth_landing": [
+        3.7,
+        0.712
+      ],
+      "est_landing": [
+        3.815,
+        0.753
+      ],
+      "err_landing_longitudinal_m": 0.116,
+      "err_landing_lateral_m": 0.041,
+      "err_landing_euclid_m": 0.123
+    },
+    {
+      "scenario": "lateral",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20262123,
+      "stage": "ok",
+      "elapsed_s": 5.234,
+      "converged": true,
+      "n_obs": 61,
+      "calib_rmse_px": 0.985,
+      "calib_quality": 0.733,
+      "calib_inliers": 16,
+      "cam_c_error_m": 0.014,
+      "cam_R_error_deg": 0.115,
+      "fit_rmse_px": 0.818,
+      "fit_init_index": 3,
+      "fit_iterations": 9,
+      "confidence": 0.736,
+      "truth_speed_out": 83.53,
+      "est_speed_out": 83.48,
+      "err_speed_out_kmh": -0.05,
+      "err_speed_pre_kmh": -0.03,
+      "err_speed_avg_kmh": -0.03,
+      "truth_landing": [
+        8.444,
+        1.752
+      ],
+      "est_landing": [
+        8.433,
+        1.752
+      ],
+      "err_landing_longitudinal_m": -0.012,
+      "err_landing_lateral_m": 0.0,
+      "err_landing_euclid_m": 0.012
+    },
+    {
+      "scenario": "lateral",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20262124,
+      "stage": "ok",
+      "elapsed_s": 4.487,
+      "converged": true,
+      "n_obs": 54,
+      "calib_rmse_px": 1.231,
+      "calib_quality": 0.7,
+      "calib_inliers": 16,
+      "cam_c_error_m": 0.023,
+      "cam_R_error_deg": 0.141,
+      "fit_rmse_px": 0.743,
+      "fit_init_index": 2,
+      "fit_iterations": 8,
+      "confidence": 0.743,
+      "truth_speed_out": 107.95,
+      "est_speed_out": 107.73,
+      "err_speed_out_kmh": -0.22,
+      "err_speed_pre_kmh": -0.09,
+      "err_speed_avg_kmh": -0.12,
+      "truth_landing": [
+        10.529,
+        1.975
+      ],
+      "est_landing": [
+        10.474,
+        1.958
+      ],
+      "err_landing_longitudinal_m": -0.055,
+      "err_landing_lateral_m": -0.016,
+      "err_landing_euclid_m": 0.057
+    },
+    {
+      "scenario": "lateral",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20262224,
+      "stage": "ok",
+      "elapsed_s": 1.382,
+      "converged": true,
+      "n_obs": 22,
+      "calib_rmse_px": 1.362,
+      "calib_quality": 0.683,
+      "calib_inliers": 12,
+      "cam_c_error_m": 0.006,
+      "cam_R_error_deg": 0.188,
+      "fit_rmse_px": 1.255,
+      "fit_init_index": 1,
+      "fit_iterations": 11,
+      "confidence": 0.622,
+      "truth_speed_out": 187.22,
+      "est_speed_out": 197.94,
+      "err_speed_out_kmh": 10.72,
+      "err_speed_pre_kmh": 7.28,
+      "err_speed_avg_kmh": 8.38,
+      "truth_landing": [
+        4.235,
+        2.48
+      ],
+      "est_landing": [
+        4.768,
+        2.702
+      ],
+      "err_landing_longitudinal_m": 0.534,
+      "err_landing_lateral_m": 0.222,
+      "err_landing_euclid_m": 0.578
+    },
+    {
+      "scenario": "lateral",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20262225,
+      "stage": "ok",
+      "elapsed_s": 1.744,
+      "converged": true,
+      "n_obs": 25,
+      "calib_rmse_px": 0.924,
+      "calib_quality": 0.691,
+      "calib_inliers": 10,
+      "cam_c_error_m": 0.069,
+      "cam_R_error_deg": 0.745,
+      "fit_rmse_px": 1.432,
+      "fit_init_index": 2,
+      "fit_iterations": 15,
+      "confidence": 0.585,
+      "truth_speed_out": 170.97,
+      "est_speed_out": 169.8,
+      "err_speed_out_kmh": -1.17,
+      "err_speed_pre_kmh": -1.02,
+      "err_speed_avg_kmh": -0.98,
+      "truth_landing": [
+        4.961,
+        2.262
+      ],
+      "est_landing": [
+        4.974,
+        2.24
+      ],
+      "err_landing_longitudinal_m": 0.013,
+      "err_landing_lateral_m": -0.022,
+      "err_landing_euclid_m": 0.025
+    },
+    {
+      "scenario": "lateral",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20262325,
+      "stage": "ok",
+      "elapsed_s": 6.32,
+      "converged": true,
+      "n_obs": 66,
+      "calib_rmse_px": 1.529,
+      "calib_quality": 0.611,
+      "calib_inliers": 10,
+      "cam_c_error_m": 0.008,
+      "cam_R_error_deg": 0.346,
+      "fit_rmse_px": 1.377,
+      "fit_init_index": 2,
+      "fit_iterations": 13,
+      "confidence": 0.573,
+      "truth_speed_out": 87.03,
+      "est_speed_out": 86.66,
+      "err_speed_out_kmh": -0.37,
+      "err_speed_pre_kmh": -0.2,
+      "err_speed_avg_kmh": -0.28,
+      "truth_landing": [
+        10.313,
+        3.609
+      ],
+      "est_landing": [
+        10.243,
+        3.59
+      ],
+      "err_landing_longitudinal_m": -0.07,
+      "err_landing_lateral_m": -0.019,
+      "err_landing_euclid_m": 0.072
+    },
+    {
+      "scenario": "lateral",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20262326,
+      "stage": "ok",
+      "elapsed_s": 5.775,
+      "converged": true,
+      "n_obs": 51,
+      "calib_rmse_px": 1.744,
+      "calib_quality": 0.532,
+      "calib_inliers": 8,
+      "cam_c_error_m": 0.024,
+      "cam_R_error_deg": 0.11,
+      "fit_rmse_px": 1.322,
+      "fit_init_index": 0,
+      "fit_iterations": 10,
+      "confidence": 0.562,
+      "truth_speed_out": 102.17,
+      "est_speed_out": 102.7,
+      "err_speed_out_kmh": 0.53,
+      "err_speed_pre_kmh": 0.26,
+      "err_speed_avg_kmh": 0.37,
+      "truth_landing": [
+        9.02,
+        3.689
+      ],
+      "est_landing": [
+        9.128,
+        3.721
+      ],
+      "err_landing_longitudinal_m": 0.108,
+      "err_landing_lateral_m": 0.032,
+      "err_landing_euclid_m": 0.112
+    },
+    {
+      "scenario": "high",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20262426,
+      "stage": "ok",
+      "elapsed_s": 0.411,
+      "converged": true,
+      "n_obs": 22,
+      "calib_rmse_px": 0.692,
+      "calib_quality": 0.77,
+      "calib_inliers": 19,
+      "cam_c_error_m": 0.002,
+      "cam_R_error_deg": 0.04,
+      "fit_rmse_px": 0.437,
+      "fit_init_index": 0,
+      "fit_iterations": 8,
+      "confidence": 0.832,
+      "truth_speed_out": 171.09,
+      "est_speed_out": 170.57,
+      "err_speed_out_kmh": -0.52,
+      "err_speed_pre_kmh": -0.3,
+      "err_speed_avg_kmh": -0.57,
+      "truth_landing": [
+        3.325,
+        3.121
+      ],
+      "est_landing": [
+        3.293,
+        3.122
+      ],
+      "err_landing_longitudinal_m": -0.032,
+      "err_landing_lateral_m": 0.002,
+      "err_landing_euclid_m": 0.032
+    },
+    {
+      "scenario": "high",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20262427,
+      "stage": "ok",
+      "elapsed_s": 0.542,
+      "converged": true,
+      "n_obs": 24,
+      "calib_rmse_px": 0.568,
+      "calib_quality": 0.786,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.006,
+      "cam_R_error_deg": 0.058,
+      "fit_rmse_px": 0.369,
+      "fit_init_index": 0,
+      "fit_iterations": 12,
+      "confidence": 0.853,
+      "truth_speed_out": 181.35,
+      "est_speed_out": 181.69,
+      "err_speed_out_kmh": 0.34,
+      "err_speed_pre_kmh": 0.28,
+      "err_speed_avg_kmh": 0.29,
+      "truth_landing": [
+        5.305,
+        1.055
+      ],
+      "est_landing": [
+        5.307,
+        1.051
+      ],
+      "err_landing_longitudinal_m": 0.003,
+      "err_landing_lateral_m": -0.005,
+      "err_landing_euclid_m": 0.005
+    },
+    {
+      "scenario": "high",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20262527,
+      "stage": "ok",
+      "elapsed_s": 0.88,
+      "converged": true,
+      "n_obs": 61,
+      "calib_rmse_px": 0.732,
+      "calib_quality": 0.764,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.006,
+      "cam_R_error_deg": 0.038,
+      "fit_rmse_px": 0.432,
+      "fit_init_index": 0,
+      "fit_iterations": 7,
+      "confidence": 0.832,
+      "truth_speed_out": 90.51,
+      "est_speed_out": 90.44,
+      "err_speed_out_kmh": -0.07,
+      "err_speed_pre_kmh": -0.03,
+      "err_speed_avg_kmh": -0.07,
+      "truth_landing": [
+        9.001,
+        3.563
+      ],
+      "est_landing": [
+        8.989,
+        3.56
+      ],
+      "err_landing_longitudinal_m": -0.012,
+      "err_landing_lateral_m": -0.002,
+      "err_landing_euclid_m": 0.012
+    },
+    {
+      "scenario": "high",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20262528,
+      "stage": "ok",
+      "elapsed_s": 1.253,
+      "converged": true,
+      "n_obs": 70,
+      "calib_rmse_px": 0.577,
+      "calib_quality": 0.785,
+      "calib_inliers": 21,
+      "cam_c_error_m": 0.003,
+      "cam_R_error_deg": 0.026,
+      "fit_rmse_px": 0.438,
+      "fit_init_index": 0,
+      "fit_iterations": 9,
+      "confidence": 0.837,
+      "truth_speed_out": 87.09,
+      "est_speed_out": 87.11,
+      "err_speed_out_kmh": 0.01,
+      "err_speed_pre_kmh": 0.01,
+      "err_speed_avg_kmh": 0.02,
+      "truth_landing": [
+        11.165,
+        -2.305
+      ],
+      "est_landing": [
+        11.17,
+        -2.304
+      ],
+      "err_landing_longitudinal_m": 0.005,
+      "err_landing_lateral_m": 0.001,
+      "err_landing_euclid_m": 0.005
+    },
+    {
+      "scenario": "high",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20262628,
+      "stage": "ok",
+      "elapsed_s": 1.28,
+      "converged": true,
+      "n_obs": 25,
+      "calib_rmse_px": 1.528,
+      "calib_quality": 0.658,
+      "calib_inliers": 13,
+      "cam_c_error_m": 0.004,
+      "cam_R_error_deg": 0.055,
+      "fit_rmse_px": 0.831,
+      "fit_init_index": 1,
+      "fit_iterations": 10,
+      "confidence": 0.71,
+      "truth_speed_out": 166.14,
+      "est_speed_out": 171.83,
+      "err_speed_out_kmh": 5.69,
+      "err_speed_pre_kmh": 3.89,
+      "err_speed_avg_kmh": 4.58,
+      "truth_landing": [
+        3.779,
+        -2.643
+      ],
+      "est_landing": [
+        4.084,
+        -2.684
+      ],
+      "err_landing_longitudinal_m": 0.306,
+      "err_landing_lateral_m": -0.041,
+      "err_landing_euclid_m": 0.308
+    },
+    {
+      "scenario": "high",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20262629,
+      "stage": "ok",
+      "elapsed_s": 1.112,
+      "converged": true,
+      "n_obs": 22,
+      "calib_rmse_px": 0.87,
+      "calib_quality": 0.746,
+      "calib_inliers": 14,
+      "cam_c_error_m": 0.012,
+      "cam_R_error_deg": 0.16,
+      "fit_rmse_px": 0.752,
+      "fit_init_index": 2,
+      "fit_iterations": 12,
+      "confidence": 0.754,
+      "truth_speed_out": 187.18,
+      "est_speed_out": 184.4,
+      "err_speed_out_kmh": -2.78,
+      "err_speed_pre_kmh": -2.02,
+      "err_speed_avg_kmh": -2.16,
+      "truth_landing": [
+        4.212,
+        -0.443
+      ],
+      "est_landing": [
+        4.105,
+        -0.406
+      ],
+      "err_landing_longitudinal_m": -0.106,
+      "err_landing_lateral_m": 0.037,
+      "err_landing_euclid_m": 0.113
+    },
+    {
+      "scenario": "high",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20262729,
+      "stage": "ok",
+      "elapsed_s": 3.713,
+      "converged": true,
+      "n_obs": 49,
+      "calib_rmse_px": 1.158,
+      "calib_quality": 0.708,
+      "calib_inliers": 18,
+      "cam_c_error_m": 0.005,
+      "cam_R_error_deg": 0.049,
+      "fit_rmse_px": 0.901,
+      "fit_init_index": 4,
+      "fit_iterations": 7,
+      "confidence": 0.71,
+      "truth_speed_out": 106.42,
+      "est_speed_out": 106.19,
+      "err_speed_out_kmh": -0.23,
+      "err_speed_pre_kmh": -0.14,
+      "err_speed_avg_kmh": -0.25,
+      "truth_landing": [
+        8.834,
+        -0.591
+      ],
+      "est_landing": [
+        8.834,
+        -0.587
+      ],
+      "err_landing_longitudinal_m": -0.0,
+      "err_landing_lateral_m": 0.004,
+      "err_landing_euclid_m": 0.004
+    },
+    {
+      "scenario": "high",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20262730,
+      "stage": "ok",
+      "elapsed_s": 3.424,
+      "converged": true,
+      "n_obs": 48,
+      "calib_rmse_px": 1.139,
+      "calib_quality": 0.71,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.008,
+      "cam_R_error_deg": 0.055,
+      "fit_rmse_px": 0.845,
+      "fit_init_index": 0,
+      "fit_iterations": 7,
+      "confidence": 0.723,
+      "truth_speed_out": 105.81,
+      "est_speed_out": 105.93,
+      "err_speed_out_kmh": 0.12,
+      "err_speed_pre_kmh": 0.08,
+      "err_speed_avg_kmh": 0.16,
+      "truth_landing": [
+        8.67,
+        -0.295
+      ],
+      "est_landing": [
+        8.69,
+        -0.302
+      ],
+      "err_landing_longitudinal_m": 0.02,
+      "err_landing_lateral_m": -0.007,
+      "err_landing_euclid_m": 0.021
+    },
+    {
+      "scenario": "high",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20262830,
+      "stage": "ok",
+      "elapsed_s": 1.517,
+      "converged": true,
+      "n_obs": 22,
+      "calib_rmse_px": 1.377,
+      "calib_quality": 0.678,
+      "calib_inliers": 13,
+      "cam_c_error_m": 0.033,
+      "cam_R_error_deg": 0.216,
+      "fit_rmse_px": 1.166,
+      "fit_init_index": 1,
+      "fit_iterations": 12,
+      "confidence": 0.641,
+      "truth_speed_out": 161.93,
+      "est_speed_out": 149.55,
+      "err_speed_out_kmh": -12.38,
+      "err_speed_pre_kmh": -9.17,
+      "err_speed_avg_kmh": -10.21,
+      "truth_landing": [
+        2.746,
+        1.442
+      ],
+      "est_landing": [
+        2.032,
+        1.507
+      ],
+      "err_landing_longitudinal_m": -0.713,
+      "err_landing_lateral_m": 0.065,
+      "err_landing_euclid_m": 0.716
+    },
+    {
+      "scenario": "high",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20262831,
+      "stage": "ok",
+      "elapsed_s": 1.108,
+      "converged": true,
+      "n_obs": 21,
+      "calib_rmse_px": 1.228,
+      "calib_quality": 0.598,
+      "calib_inliers": 8,
+      "cam_c_error_m": 0.058,
+      "cam_R_error_deg": 0.26,
+      "fit_rmse_px": 1.079,
+      "fit_init_index": 1,
+      "fit_iterations": 11,
+      "confidence": 0.637,
+      "truth_speed_out": 188.54,
+      "est_speed_out": 193.46,
+      "err_speed_out_kmh": 4.92,
+      "err_speed_pre_kmh": 3.45,
+      "err_speed_avg_kmh": 4.09,
+      "truth_landing": [
+        3.577,
+        2.989
+      ],
+      "est_landing": [
+        3.835,
+        2.972
+      ],
+      "err_landing_longitudinal_m": 0.258,
+      "err_landing_lateral_m": -0.017,
+      "err_landing_euclid_m": 0.259
+    },
+    {
+      "scenario": "high",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20262931,
+      "stage": "ok",
+      "elapsed_s": 5.113,
+      "converged": true,
+      "n_obs": 61,
+      "calib_rmse_px": 1.438,
+      "calib_quality": 0.595,
+      "calib_inliers": 9,
+      "cam_c_error_m": 0.011,
+      "cam_R_error_deg": 0.247,
+      "fit_rmse_px": 1.126,
+      "fit_init_index": 2,
+      "fit_iterations": 8,
+      "confidence": 0.625,
+      "truth_speed_out": 80.85,
+      "est_speed_out": 80.47,
+      "err_speed_out_kmh": -0.38,
+      "err_speed_pre_kmh": -0.17,
+      "err_speed_avg_kmh": -0.27,
+      "truth_landing": [
+        8.008,
+        -0.217
+      ],
+      "est_landing": [
+        7.891,
+        -0.203
+      ],
+      "err_landing_longitudinal_m": -0.117,
+      "err_landing_lateral_m": 0.014,
+      "err_landing_euclid_m": 0.117
+    },
+    {
+      "scenario": "high",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20262932,
+      "stage": "ok",
+      "elapsed_s": 10.831,
+      "converged": true,
+      "n_obs": 58,
+      "calib_rmse_px": 1.644,
+      "calib_quality": 0.618,
+      "calib_inliers": 11,
+      "cam_c_error_m": 0.047,
+      "cam_R_error_deg": 0.474,
+      "fit_rmse_px": 1.24,
+      "fit_init_index": 4,
+      "fit_iterations": 27,
+      "confidence": 0.606,
+      "truth_speed_out": 102.45,
+      "est_speed_out": 104.64,
+      "err_speed_out_kmh": 2.2,
+      "err_speed_pre_kmh": 1.01,
+      "err_speed_avg_kmh": 1.57,
+      "truth_landing": [
+        11.164,
+        0.667
+      ],
+      "est_landing": [
+        11.539,
+        0.63
+      ],
+      "err_landing_longitudinal_m": 0.376,
+      "err_landing_lateral_m": -0.037,
+      "err_landing_euclid_m": 0.377
+    },
+    {
+      "scenario": "low",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20263032,
+      "stage": "ok",
+      "elapsed_s": 0.495,
+      "converged": true,
+      "n_obs": 24,
+      "calib_rmse_px": 0.655,
+      "calib_quality": 0.771,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.003,
+      "cam_R_error_deg": 0.033,
+      "fit_rmse_px": 0.4,
+      "fit_init_index": 0,
+      "fit_iterations": 10,
+      "confidence": 0.841,
+      "truth_speed_out": 163.82,
+      "est_speed_out": 163.88,
+      "err_speed_out_kmh": 0.06,
+      "err_speed_pre_kmh": 0.11,
+      "err_speed_avg_kmh": -0.26,
+      "truth_landing": [
+        3.367,
+        3.048
+      ],
+      "est_landing": [
+        3.369,
+        3.048
+      ],
+      "err_landing_longitudinal_m": 0.002,
+      "err_landing_lateral_m": 0.001,
+      "err_landing_euclid_m": 0.002
+    },
+    {
+      "scenario": "low",
+      "noise": "clean",
+      "shot": "serve",
+      "seed": 20263033,
+      "stage": "ok",
+      "elapsed_s": 0.427,
+      "converged": true,
+      "n_obs": 20,
+      "calib_rmse_px": 0.776,
+      "calib_quality": 0.755,
+      "calib_inliers": 16,
+      "cam_c_error_m": 0.004,
+      "cam_R_error_deg": 0.047,
+      "fit_rmse_px": 0.344,
+      "fit_init_index": 0,
+      "fit_iterations": 10,
+      "confidence": 0.849,
+      "truth_speed_out": 189.88,
+      "est_speed_out": 196.04,
+      "err_speed_out_kmh": 6.16,
+      "err_speed_pre_kmh": 4.18,
+      "err_speed_avg_kmh": 4.75,
+      "truth_landing": [
+        2.706,
+        -1.924
+      ],
+      "est_landing": [
+        3.009,
+        -2.014
+      ],
+      "err_landing_longitudinal_m": 0.303,
+      "err_landing_lateral_m": -0.09,
+      "err_landing_euclid_m": 0.316
+    },
+    {
+      "scenario": "low",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20263133,
+      "stage": "ok",
+      "elapsed_s": 1.255,
+      "converged": true,
+      "n_obs": 57,
+      "calib_rmse_px": 0.422,
+      "calib_quality": 0.802,
+      "calib_inliers": 16,
+      "cam_c_error_m": 0.003,
+      "cam_R_error_deg": 0.034,
+      "fit_rmse_px": 0.39,
+      "fit_init_index": 0,
+      "fit_iterations": 10,
+      "confidence": 0.853,
+      "truth_speed_out": 102.86,
+      "est_speed_out": 102.81,
+      "err_speed_out_kmh": -0.05,
+      "err_speed_pre_kmh": -0.02,
+      "err_speed_avg_kmh": 0.0,
+      "truth_landing": [
+        10.819,
+        1.32
+      ],
+      "est_landing": [
+        10.804,
+        1.326
+      ],
+      "err_landing_longitudinal_m": -0.015,
+      "err_landing_lateral_m": 0.006,
+      "err_landing_euclid_m": 0.016
+    },
+    {
+      "scenario": "low",
+      "noise": "clean",
+      "shot": "groundstroke",
+      "seed": 20263134,
+      "stage": "ok",
+      "elapsed_s": 1.401,
+      "converged": true,
+      "n_obs": 67,
+      "calib_rmse_px": 0.604,
+      "calib_quality": 0.778,
+      "calib_inliers": 17,
+      "cam_c_error_m": 0.003,
+      "cam_R_error_deg": 0.036,
+      "fit_rmse_px": 0.406,
+      "fit_init_index": 0,
+      "fit_iterations": 11,
+      "confidence": 0.842,
+      "truth_speed_out": 88.64,
+      "est_speed_out": 88.77,
+      "err_speed_out_kmh": 0.13,
+      "err_speed_pre_kmh": 0.06,
+      "err_speed_avg_kmh": 0.12,
+      "truth_landing": [
+        10.76,
+        -1.494
+      ],
+      "est_landing": [
+        10.787,
+        -1.497
+      ],
+      "err_landing_longitudinal_m": 0.027,
+      "err_landing_lateral_m": -0.003,
+      "err_landing_euclid_m": 0.027
+    },
+    {
+      "scenario": "low",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20263234,
+      "stage": "ok",
+      "elapsed_s": 2.579,
+      "converged": true,
+      "n_obs": 25,
+      "calib_rmse_px": 1.137,
+      "calib_quality": 0.707,
+      "calib_inliers": 14,
+      "cam_c_error_m": 0.008,
+      "cam_R_error_deg": 0.091,
+      "fit_rmse_px": 0.793,
+      "fit_init_index": 2,
+      "fit_iterations": 16,
+      "confidence": 0.734,
+      "truth_speed_out": 175.06,
+      "est_speed_out": 178.68,
+      "err_speed_out_kmh": 3.63,
+      "err_speed_pre_kmh": 2.15,
+      "err_speed_avg_kmh": 2.67,
+      "truth_landing": [
+        4.734,
+        2.484
+      ],
+      "est_landing": [
+        4.976,
+        2.473
+      ],
+      "err_landing_longitudinal_m": 0.242,
+      "err_landing_lateral_m": -0.011,
+      "err_landing_euclid_m": 0.242
+    },
+    {
+      "scenario": "low",
+      "noise": "typical",
+      "shot": "serve",
+      "seed": 20263235,
+      "stage": "ok",
+      "elapsed_s": 2.345,
+      "converged": true,
+      "n_obs": 22,
+      "calib_rmse_px": 1.082,
+      "calib_quality": 0.714,
+      "calib_inliers": 12,
+      "cam_c_error_m": 0.032,
+      "cam_R_error_deg": 0.244,
+      "fit_rmse_px": 0.708,
+      "fit_init_index": 3,
+      "fit_iterations": 10,
+      "confidence": 0.755,
+      "truth_speed_out": 178.81,
+      "est_speed_out": 177.84,
+      "err_speed_out_kmh": -0.96,
+      "err_speed_pre_kmh": -0.78,
+      "err_speed_avg_kmh": -0.55,
+      "truth_landing": [
+        3.833,
+        0.986
+      ],
+      "est_landing": [
+        3.815,
+        0.992
+      ],
+      "err_landing_longitudinal_m": -0.017,
+      "err_landing_lateral_m": 0.005,
+      "err_landing_euclid_m": 0.018
+    },
+    {
+      "scenario": "low",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20263335,
+      "stage": "ok",
+      "elapsed_s": 2.9,
+      "converged": true,
+      "n_obs": 61,
+      "calib_rmse_px": 1.489,
+      "calib_quality": 0.66,
+      "calib_inliers": 12,
+      "cam_c_error_m": 0.012,
+      "cam_R_error_deg": 0.108,
+      "fit_rmse_px": 0.824,
+      "fit_init_index": 0,
+      "fit_iterations": 7,
+      "confidence": 0.713,
+      "truth_speed_out": 97.38,
+      "est_speed_out": 97.56,
+      "err_speed_out_kmh": 0.19,
+      "err_speed_pre_kmh": 0.07,
+      "err_speed_avg_kmh": 0.12,
+      "truth_landing": [
+        11.16,
+        2.466
+      ],
+      "est_landing": [
+        11.172,
+        2.466
+      ],
+      "err_landing_longitudinal_m": 0.012,
+      "err_landing_lateral_m": 0.001,
+      "err_landing_euclid_m": 0.012
+    },
+    {
+      "scenario": "low",
+      "noise": "typical",
+      "shot": "groundstroke",
+      "seed": 20263336,
+      "stage": "ok",
+      "elapsed_s": 2.349,
+      "converged": true,
+      "n_obs": 46,
+      "calib_rmse_px": 1.353,
+      "calib_quality": 0.678,
+      "calib_inliers": 15,
+      "cam_c_error_m": 0.008,
+      "cam_R_error_deg": 0.056,
+      "fit_rmse_px": 0.813,
+      "fit_init_index": 1,
+      "fit_iterations": 7,
+      "confidence": 0.721,
+      "truth_speed_out": 106.26,
+      "est_speed_out": 106.89,
+      "err_speed_out_kmh": 0.63,
+      "err_speed_pre_kmh": 0.36,
+      "err_speed_avg_kmh": 0.44,
+      "truth_landing": [
+        8.076,
+        0.829
+      ],
+      "est_landing": [
+        8.148,
+        0.816
+      ],
+      "err_landing_longitudinal_m": 0.072,
+      "err_landing_lateral_m": -0.013,
+      "err_landing_euclid_m": 0.073
+    },
+    {
+      "scenario": "low",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20263436,
+      "stage": "calibration",
+      "converged": false
+    },
+    {
+      "scenario": "low",
+      "noise": "noisy",
+      "shot": "serve",
+      "seed": 20263437,
+      "stage": "ok",
+      "elapsed_s": 3.042,
+      "converged": true,
+      "n_obs": 23,
+      "calib_rmse_px": 1.815,
+      "calib_quality": 0.492,
+      "calib_inliers": 7,
+      "cam_c_error_m": 0.036,
+      "cam_R_error_deg": 0.161,
+      "fit_rmse_px": 1.554,
+      "fit_init_index": 2,
+      "fit_iterations": 13,
+      "confidence": 0.498,
+      "truth_speed_out": 177.38,
+      "est_speed_out": 178.52,
+      "err_speed_out_kmh": 1.14,
+      "err_speed_pre_kmh": 0.85,
+      "err_speed_avg_kmh": 0.86,
+      "truth_landing": [
+        3.906,
+        -2.842
+      ],
+      "est_landing": [
+        3.922,
+        -2.829
+      ],
+      "err_landing_longitudinal_m": 0.015,
+      "err_landing_lateral_m": 0.013,
+      "err_landing_euclid_m": 0.02
+    },
+    {
+      "scenario": "low",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20263537,
+      "stage": "ok",
+      "elapsed_s": 3.648,
+      "converged": true,
+      "n_obs": 56,
+      "calib_rmse_px": 1.335,
+      "calib_quality": 0.556,
+      "calib_inliers": 7,
+      "cam_c_error_m": 0.051,
+      "cam_R_error_deg": 0.295,
+      "fit_rmse_px": 1.369,
+      "fit_init_index": 0,
+      "fit_iterations": 11,
+      "confidence": 0.559,
+      "truth_speed_out": 106.81,
+      "est_speed_out": 106.62,
+      "err_speed_out_kmh": -0.2,
+      "err_speed_pre_kmh": -0.01,
+      "err_speed_avg_kmh": -0.08,
+      "truth_landing": [
+        10.413,
+        3.572
+      ],
+      "est_landing": [
+        10.351,
+        3.549
+      ],
+      "err_landing_longitudinal_m": -0.061,
+      "err_landing_lateral_m": -0.023,
+      "err_landing_euclid_m": 0.065
+    },
+    {
+      "scenario": "low",
+      "noise": "noisy",
+      "shot": "groundstroke",
+      "seed": 20263538,
+      "stage": "calibration",
+      "converged": false
+    }
+  ]
+}

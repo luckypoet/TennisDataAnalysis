@@ -1,0 +1,808 @@
+{
+  "annotation_file": "德约科维奇训练2.annotation.json",
+  "video": {
+    "file": "德约科维奇训练2.mp4",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 19.435986
+  },
+  "A_structure": {
+    "ok": true,
+    "issues": []
+  },
+  "B_court": {
+    "n_points": 12,
+    "reprojection_px": {
+      "mean": 4.23,
+      "median": 4.75,
+      "max": 7.5
+    },
+    "per_point_px": {
+      "K0": 0.62,
+      "K1": 3.76,
+      "K2": 1.22,
+      "K3": 7.06,
+      "K4": 4.59,
+      "K5": 5.61,
+      "K6": 6.61,
+      "K7": 6.64,
+      "K8": 7.5,
+      "K9": 0.98,
+      "K10": 4.91,
+      "K11": 1.32
+    },
+    "usable": true
+  },
+  "C_balls": {
+    "frames_labeled": 532,
+    "frame_range": [
+      0,
+      583
+    ],
+    "total_points": 533,
+    "gap_count": 35,
+    "gaps": [
+      [
+        9,
+        11
+      ],
+      [
+        37,
+        40
+      ],
+      [
+        40,
+        42
+      ],
+      [
+        117,
+        119
+      ],
+      [
+        120,
+        122
+      ],
+      [
+        122,
+        125
+      ],
+      [
+        125,
+        127
+      ],
+      [
+        127,
+        129
+      ],
+      [
+        147,
+        149
+      ],
+      [
+        149,
+        157
+      ],
+      [
+        163,
+        165
+      ],
+      [
+        204,
+        206
+      ],
+      [
+        210,
+        212
+      ],
+      [
+        236,
+        239
+      ],
+      [
+        240,
+        242
+      ],
+      [
+        242,
+        244
+      ],
+      [
+        286,
+        289
+      ],
+      [
+        292,
+        294
+      ],
+      [
+        300,
+        302
+      ],
+      [
+        335,
+        337
+      ]
+    ],
+    "out_of_frame": [],
+    "out_of_frame_count": 0,
+    "motion_px_per_frame": {
+      "median": 10.0,
+      "mad": 5.5,
+      "jump_threshold": 43.0,
+      "jump_count": 23,
+      "jumps": [
+        [
+          8,
+          43.7
+        ],
+        [
+          9,
+          52.5
+        ],
+        [
+          21,
+          48.1
+        ],
+        [
+          22,
+          83.2
+        ],
+        [
+          23,
+          62.1
+        ],
+        [
+          110,
+          94.5
+        ],
+        [
+          111,
+          66.8
+        ],
+        [
+          112,
+          48.0
+        ],
+        [
+          189,
+          71.7
+        ],
+        [
+          190,
+          60.0
+        ],
+        [
+          276,
+          109.0
+        ],
+        [
+          277,
+          79.2
+        ],
+        [
+          278,
+          56.6
+        ],
+        [
+          279,
+          45.3
+        ],
+        [
+          366,
+          117.4
+        ],
+        [
+          368,
+          78.9
+        ],
+        [
+          369,
+          47.2
+        ],
+        [
+          370,
+          43.3
+        ],
+        [
+          434,
+          44.0
+        ],
+        [
+          450,
+          61.2
+        ]
+      ]
+    },
+    "event_ball_agreement_px": {
+      "n": 26,
+      "mean": 352.2,
+      "median": 388.8,
+      "max": 839.5,
+      "over_20px": 23,
+      "missing_ball_frame": [
+        [
+          10,
+          "bounce"
+        ],
+        [
+          391,
+          "bounce"
+        ]
+      ]
+    },
+    "bounce_timing": {
+      "n_bounce": 14,
+      "n_on_trajectory_extremum": 11,
+      "far_half_bounces": 6,
+      "note": "bounce frames mostly align with trajectory y-extrema (timing OK), but event pixel disagrees with ball pixel (spatial labels inconsistent)"
+    }
+  },
+  "D_events": {
+    "count": 28,
+    "n_hit": 14,
+    "n_bounce": 14,
+    "strictly_alternating": true,
+    "t_vs_frame_mismatch": [],
+    "t_vs_frame_mismatch_count": 0,
+    "duplicate_frames": 0,
+    "first_type": "bounce",
+    "last_type": "hit",
+    "segments": [
+      {
+        "hit_frame": 21,
+        "bounce_frame": 51,
+        "flight_frames": 30,
+        "flight_s": 1.0,
+        "hit_pixel": [
+          964,
+          604
+        ],
+        "bounce_pixel": [
+          1218,
+          582
+        ],
+        "hitter": "near"
+      },
+      {
+        "hit_frame": 66,
+        "bounce_frame": 91,
+        "flight_frames": 25,
+        "flight_s": 0.833,
+        "hit_pixel": [
+          1384,
+          530
+        ],
+        "bounce_pixel": [
+          1614,
+          504
+        ],
+        "hitter": "far"
+      },
+      {
+        "hit_frame": 109,
+        "bounce_frame": 138,
+        "flight_frames": 29,
+        "flight_s": 0.967,
+        "hit_pixel": [
+          1068,
+          580
+        ],
+        "bounce_pixel": [
+          1340,
+          436
+        ],
+        "hitter": "near"
+      },
+      {
+        "hit_frame": 146,
+        "bounce_frame": 170,
+        "flight_frames": 24,
+        "flight_s": 0.8,
+        "hit_pixel": [
+          998,
+          270
+        ],
+        "bounce_pixel": [
+          944,
+          486
+        ],
+        "hitter": "far"
+      },
+      {
+        "hit_frame": 188,
+        "bounce_frame": 209,
+        "flight_frames": 21,
+        "flight_s": 0.7,
+        "hit_pixel": [
+          936,
+          720
+        ],
+        "bounce_pixel": [
+          1176,
+          490
+        ],
+        "hitter": "near"
+      },
+      {
+        "hit_frame": 229,
+        "bounce_frame": 258,
+        "flight_frames": 29,
+        "flight_s": 0.967,
+        "hit_pixel": [
+          1432,
+          630
+        ],
+        "bounce_pixel": [
+          1296,
+          560
+        ],
+        "hitter": "far"
+      },
+      {
+        "hit_frame": 275,
+        "bounce_frame": 302,
+        "flight_frames": 27,
+        "flight_s": 0.9,
+        "hit_pixel": [
+          1020,
+          546
+        ],
+        "bounce_pixel": [
+          1424,
+          462
+        ],
+        "hitter": "near"
+      },
+      {
+        "hit_frame": 310,
+        "bounce_frame": 343,
+        "flight_frames": 33,
+        "flight_s": 1.1,
+        "hit_pixel": [
+          1188,
+          620
+        ],
+        "bounce_pixel": [
+          1146,
+          760
+        ],
+        "hitter": "far"
+      },
+      {
+        "hit_frame": 365,
+        "bounce_frame": 391,
+        "flight_frames": 26,
+        "flight_s": 0.867,
+        "hit_pixel": [
+          1614,
+          762
+        ],
+        "bounce_pixel": [
+          838,
+          500
+        ],
+        "hitter": "near"
+      },
+      {
+        "hit_frame": 405,
+        "bounce_frame": 435,
+        "flight_frames": 30,
+        "flight_s": 1.0,
+        "hit_pixel": [
+          906,
+          448
+        ],
+        "bounce_pixel": [
+          1520,
+          544
+        ],
+        "hitter": "far"
+      },
+      {
+        "hit_frame": 449,
+        "bounce_frame": 471,
+        "flight_frames": 22,
+        "flight_s": 0.733,
+        "hit_pixel": [
+          1390,
+          584
+        ],
+        "bounce_pixel": [
+          1360,
+          534
+        ],
+        "hitter": "near"
+      },
+      {
+        "hit_frame": 487,
+        "bounce_frame": 509,
+        "flight_frames": 22,
+        "flight_s": 0.733,
+        "hit_pixel": [
+          1492,
+          530
+        ],
+        "bounce_pixel": [
+          1520,
+          620
+        ],
+        "hitter": "far"
+      },
+      {
+        "hit_frame": 526,
+        "bounce_frame": 556,
+        "flight_frames": 30,
+        "flight_s": 1.0,
+        "hit_pixel": [
+          1600,
+          690
+        ],
+        "bounce_pixel": [
+          1260,
+          648
+        ],
+        "hitter": "near"
+      }
+    ],
+    "n_segments": 13,
+    "two_player_rally": {
+      "n_near_hits": 7,
+      "n_far_hits": 6,
+      "alternations": 12,
+      "strictly_alternating": true,
+      "note": "hitter side inferred from ball pixel y at hit frame (>450 near, <450 far)"
+    }
+  },
+  "E_landings": {
+    "source": "ball-track pixel at bounce frame (event pixel rejected: inconsistent)",
+    "rows": [
+      {
+        "hit_frame": 21,
+        "bounce_frame": 51,
+        "flight_s": 1.0,
+        "hitter": "near",
+        "ball_pixel": [
+          1052,
+          344
+        ],
+        "world_x_m": 8.246,
+        "world_y_m": 1.239,
+        "call": "in",
+        "dist_to_line_cm": 287.6,
+        "region": "far",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 66,
+        "bounce_frame": 91,
+        "flight_s": 0.833,
+        "hitter": "far",
+        "ball_pixel": [
+          1066,
+          510
+        ],
+        "world_x_m": -6.699,
+        "world_y_m": 1.114,
+        "call": "in",
+        "dist_to_line_cm": 300.1,
+        "region": "near",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 109,
+        "bounce_frame": 138,
+        "flight_s": 0.967,
+        "hitter": "near",
+        "ball_pixel": [
+          1006,
+          330
+        ],
+        "world_x_m": 11.11,
+        "world_y_m": 0.398,
+        "call": "in",
+        "dist_to_line_cm": 77.5,
+        "region": "far",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 146,
+        "bounce_frame": 170,
+        "flight_s": 0.8,
+        "hitter": "far",
+        "ball_pixel": [
+          946,
+          484
+        ],
+        "world_x_m": -5.584,
+        "world_y_m": 0.071,
+        "call": "in",
+        "dist_to_line_cm": 404.4,
+        "region": "near",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 188,
+        "bounce_frame": 209,
+        "flight_s": 0.7,
+        "hitter": "near",
+        "ball_pixel": [
+          1048,
+          360
+        ],
+        "world_x_m": 5.472,
+        "world_y_m": 1.131,
+        "call": "in",
+        "dist_to_line_cm": 298.4,
+        "region": "far",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 229,
+        "bounce_frame": 258,
+        "flight_s": 0.967,
+        "hitter": "far",
+        "ball_pixel": [
+          866,
+          524
+        ],
+        "world_x_m": -7.387,
+        "world_y_m": -0.468,
+        "call": "in",
+        "dist_to_line_cm": 364.7,
+        "region": "near",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 275,
+        "bounce_frame": 302,
+        "flight_s": 0.9,
+        "hitter": "near",
+        "ball_pixel": [
+          1034,
+          320
+        ],
+        "world_x_m": 13.7,
+        "world_y_m": 0.95,
+        "call": "uncertain",
+        "dist_to_line_cm": -181.5,
+        "region": "far",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 310,
+        "bounce_frame": 343,
+        "flight_s": 1.1,
+        "hitter": "far",
+        "ball_pixel": [
+          1304,
+          532
+        ],
+        "world_x_m": -7.43,
+        "world_y_m": 2.927,
+        "call": "in",
+        "dist_to_line_cm": 118.8,
+        "region": "near",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 405,
+        "bounce_frame": 435,
+        "flight_s": 1.0,
+        "hitter": "far",
+        "ball_pixel": [
+          1076,
+          552
+        ],
+        "world_x_m": -8.262,
+        "world_y_m": 1.148,
+        "call": "in",
+        "dist_to_line_cm": 296.7,
+        "region": "near",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 449,
+        "bounce_frame": 471,
+        "flight_s": 0.733,
+        "hitter": "near",
+        "ball_pixel": [
+          1016,
+          346
+        ],
+        "world_x_m": 7.8,
+        "world_y_m": 0.612,
+        "call": "in",
+        "dist_to_line_cm": 350.3,
+        "region": "far",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 487,
+        "bounce_frame": 509,
+        "flight_s": 0.733,
+        "hitter": "far",
+        "ball_pixel": [
+          908,
+          470
+        ],
+        "world_x_m": -4.878,
+        "world_y_m": -0.322,
+        "call": "in",
+        "dist_to_line_cm": 379.3,
+        "region": "near",
+        "plausible_landing": true,
+        "physics_consistent": true
+      },
+      {
+        "hit_frame": 526,
+        "bounce_frame": 556,
+        "flight_s": 1.0,
+        "hitter": "near",
+        "ball_pixel": [
+          998,
+          324
+        ],
+        "world_x_m": 12.555,
+        "world_y_m": 0.218,
+        "call": "uncertain",
+        "dist_to_line_cm": -67.0,
+        "region": "far",
+        "plausible_landing": true,
+        "physics_consistent": true
+      }
+    ],
+    "pixel3px_world_spread_cm": {
+      "mean": 78.1,
+      "max": 164.5,
+      "per_segment": [
+        115.6,
+        25.9,
+        140.4,
+        30.5,
+        94.1,
+        23.5,
+        164.5,
+        23.0,
+        20.2,
+        112.1,
+        33.5,
+        153.7
+      ]
+    },
+    "by_region": {
+      "near": {
+        "n": 6,
+        "spread_mean_cm": 26.1
+      },
+      "far": {
+        "n": 6,
+        "spread_mean_cm": 130.1
+      }
+    },
+    "plausible_count": 12,
+    "physics_consistent_count": 12,
+    "by_hitter": {
+      "near": {
+        "n": 6,
+        "spread_mean_cm": 130.1
+      },
+      "far": {
+        "n": 6,
+        "spread_mean_cm": 26.1
+      }
+    },
+    "call_counts": {
+      "in": 10,
+      "out": 0,
+      "uncertain": 2
+    }
+  },
+  "F_usability": {
+    "segments": [
+      {
+        "hit_frame": 21,
+        "bounce_frame": 51,
+        "ball_frames_in_segment": 28,
+        "flight_frames": 30,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 66,
+        "bounce_frame": 91,
+        "ball_frames_in_segment": 26,
+        "flight_frames": 25,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 109,
+        "bounce_frame": 138,
+        "ball_frames_in_segment": 24,
+        "flight_frames": 29,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 146,
+        "bounce_frame": 170,
+        "ball_frames_in_segment": 16,
+        "flight_frames": 24,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 188,
+        "bounce_frame": 209,
+        "ball_frames_in_segment": 21,
+        "flight_frames": 21,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 229,
+        "bounce_frame": 258,
+        "ball_frames_in_segment": 26,
+        "flight_frames": 29,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 275,
+        "bounce_frame": 302,
+        "ball_frames_in_segment": 24,
+        "flight_frames": 27,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 310,
+        "bounce_frame": 343,
+        "ball_frames_in_segment": 33,
+        "flight_frames": 33,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 365,
+        "bounce_frame": 391,
+        "ball_frames_in_segment": 24,
+        "flight_frames": 26,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 405,
+        "bounce_frame": 435,
+        "ball_frames_in_segment": 31,
+        "flight_frames": 30,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 449,
+        "bounce_frame": 471,
+        "ball_frames_in_segment": 21,
+        "flight_frames": 22,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 487,
+        "bounce_frame": 509,
+        "ball_frames_in_segment": 23,
+        "flight_frames": 22,
+        "sufficient_for_fit": true
+      },
+      {
+        "hit_frame": 526,
+        "bounce_frame": 556,
+        "ball_frames_in_segment": 26,
+        "flight_frames": 30,
+        "sufficient_for_fit": true
+      }
+    ],
+    "n_sufficient": 13,
+    "n_total": 13
+  }
+}

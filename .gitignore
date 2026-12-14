@@ -1,0 +1,24 @@
+# 构建产物
+core/build/
+*.exe
+*.pdb
+*.o
+*.obj
+*.a
+*.lib
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 原始视频（素材在 E:\网球\app开发素材，不入库）
+*.mp4
+*.mov
+
+# 大尺寸调试帧（由脚本可再生）
+datasets/probe_frames/sequence_far.jpg
+datasets/probe_frames/strip_*.jpg
+
+# 系统文件
+.DS_Store
+Thumbs.db
