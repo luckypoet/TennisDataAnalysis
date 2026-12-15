@@ -17,6 +17,8 @@
       </div>
     </div>
     <div class="header-actions">
+      <button id="guideBtn" class="btn ghost">机位引导</button>
+      <a id="csvBtn" class="btn ghost" href="/api/export.csv" download="tennis_shots.csv">导出 CSV</a>
       <span id="health" class="badge">本地服务</span>
       <button id="runBtn" class="btn primary">开始解析</button>
     </div>
@@ -32,7 +34,14 @@
 
   <div id="errorBox" class="error-box hidden"></div>
 
-  <div class="workspace">
+  <div class="tabs">
+    <button class="tab active" data-panel="video">视频叠加</button>
+    <button class="tab" data-panel="court">方格图</button>
+    <button class="tab" data-panel="shots">逐拍数据</button>
+    <button class="tab" data-panel="serve">发球专项</button>
+  </div>
+
+  <div id="panel-video" class="panel">
     <section class="stage">
       <div class="video-wrap">
         <video id="video" preload="metadata" playsinline>
@@ -47,28 +56,117 @@
       </div>
       <div class="player-controls">
         <button id="playBtn" class="icon-btn" title="播放/暂停">▶</button>
+        <button id="stepBackBtn" class="icon-btn" title="上一帧">◀|</button>
+        <button id="stepFwdBtn" class="icon-btn" title="下一帧">|▶</button>
         <span id="timeLabel" class="time">00:00 / 00:00</span>
         <input id="seek" type="range" min="0" max="1000" value="0">
+        <button id="rateBtn" class="btn ghost small" title="播放速度">1.0×</button>
         <button id="muteBtn" class="icon-btn" title="静音">🔊</button>
       </div>
       <div id="summary" class="summary hidden"></div>
     </section>
-
     <aside class="sidebar">
       <div class="sidebar-head">
-        <h2>逐拍数据</h2>
+        <h2>当前拍</h2>
         <span id="shotCount" class="count">0 拍</span>
       </div>
-      <div id="shotList" class="shot-list"></div>
-      <div class="disclaimer">球速为单目视频拟合参考值，未经雷达枪 / 第二机位验证。</div>
+      <div id="liveCard" class="live-card">播放视频或点击逐拍列表查看数据</div>
+      <div id="shotListMini" class="shot-list"></div>
     </aside>
+  </div>
+
+  <div id="panel-court" class="panel hidden">
+    <div class="court-layout">
+      <div class="court-left">
+        <div class="court-controls">
+          <label><input type="checkbox" id="courtSpeed" checked> 速度着色</label>
+          <label><input type="checkbox" id="courtTrail" checked> 轨迹连线</label>
+          <span class="legend"><i class="lg-fast"></i>快 <i class="lg-slow"></i>慢</span>
+        </div>
+        <canvas id="courtCanvas" width="800" height="420"></canvas>
+        <p class="court-caption">俯视落点分布 · 单击落点定位到该拍并切回视频</p>
+      </div>
+      <aside class="sidebar court-side">
+        <div class="sidebar-head"><h2>落点分区</h2></div>
+        <div id="zoneStats" class="zone-stats"></div>
+        <div class="disclaimer">落点纵向误差大于横向；界内判定对底线方向更保守，近线球标为"判定不确定"。</div>
+      </aside>
+    </div>
+  </div>
+
+  <div id="panel-shots" class="panel hidden">
+    <div class="table-wrap">
+      <table id="shotTable">
+        <thead><tr>
+          <th>#</th><th>击球</th><th>出拍 km/h</th><th>落地前 km/h</th>
+          <th>全程均值 km/h</th><th>落点 (x,y) m</th><th>界内</th>
+          <th>分区</th><th>置信度</th><th>RMSE px</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="panel-serve" class="panel hidden">
+    <div id="servePanel" class="serve-panel"></div>
   </div>
 
   <footer class="footer">
     <span id="configLine">素材路径加载中…</span>
-    <span>本机回环地址 · 数据不上传</span>
+    <span>端侧处理 · 数据不上传 · 球速为参考值</span>
   </footer>
 </div>
+
+<!-- 机位引导 -->
+<div id="guideModal" class="modal hidden">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>机位引导 · 开拍前 10 秒看完</h2>
+      <button class="icon-btn" data-close="1">✕</button>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-item"><span class="gi">①</span><b>位置</b><p>底线后方居中，离底线 2–4 米</p></div>
+      <div class="guide-item"><span class="gi">②</span><b>高度</b><p>1.5–2.0 米，栏杆 / 三脚架固定</p></div>
+      <div class="guide-item"><span class="gi">③</span><b>视野</b><p>完整拍到球场含两侧边线</p></div>
+      <div class="guide-item"><span class="gi">④</span><b>稳定</b><p>必须固定，手持不保证精度</p></div>
+    </div>
+    <div class="guide-note">
+      <p><b>帧率</b>：最低 1080p @ 60fps；30fps 可解析但精度下降。发球建议 120fps 以上。</p>
+      <p><b>不支持</b>：严重抖动、强逆光、夜间低照度、球场线遮挡超过 30%。</p>
+      <p><b>数据口径</b>：所有球速均为单目拟合参考值，不可与雷达枪 / 转播数据直接对比。</p>
+    </div>
+    <div class="modal-foot"><button class="btn primary" data-close="1">知道了</button></div>
+  </div>
+</div>
+
+<!-- 球速口径说明 -->
+<div id="speedModal" class="modal hidden">
+  <div class="modal-backdrop" data-close-speed="1"></div>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>球速三口径说明</h2>
+      <button class="icon-btn" data-close-speed="1">✕</button>
+    </div>
+    <div class="speed-explain">
+      <div class="se-item">
+        <b>出拍初速</b>
+        <p>球离开拍面时的速度，由轨迹拟合外推。触球仅 3–6 ms，相机拍不到接触瞬间，误差最大。用于与雷达 / 转播数据对比。</p>
+      </div>
+      <div class="se-item">
+        <b>落地前速度</b>
+        <p>球触地前最后一段的平均速度。<em>默认展示</em>，最贴近"这球有多冲"的体感。</p>
+      </div>
+      <div class="se-item">
+        <b>全程平均速度</b>
+        <p>整条轨迹的平均速度，数值明显低于雷达读数（同类产品因此低约 10%）。</p>
+      </div>
+    </div>
+    <p class="modal-note">界面不展示无口径的裸数字；本 App 球速不可与电视转播 / 雷达测速枪直接对比。</p>
+    <div class="modal-foot"><button class="btn primary" data-close-speed="1">关闭</button></div>
+  </div>
+</div>
+
 <script src="/app.js"></script>
 </body>
 </html>

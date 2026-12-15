@@ -24,6 +24,21 @@ datasets/probe_frames/overlay_check/
 windows_app/work/
 windows_app/server.pid
 
+# Windows 打包中间产物（成品 exe 不入库，由 build 脚本再生）
+windows_app/release/
+windows_app/dist/
+windows_app/build_inst/
+windows_app/build_pyi/
+windows_app/build_test/
+windows_app/installer_staging/
+windows_app/installer_tools/
+windows_app/bundle_src/
+windows_app/install_test/
+windows_app/*.spec
+windows_app/*.log
+windows_app/*.pid
+windows_app/app_pid
+
 # 系统文件
 .DS_Store
 Thumbs.db

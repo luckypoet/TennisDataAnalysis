@@ -8,17 +8,27 @@ from __future__ import annotations
 import json
 import mimetypes
 import os
+import sys
 import threading
 import traceback
 import webbrowser
 
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from engine import (DEFAULT_ANN, DEFAULT_H, DEFAULT_VIDEO, OVERLAY_JSON,
-                    OVERLAY_MP4, REPORT_JSON, WORK, analyze)
+from engine import (CSV_PATH, DEFAULT_ANN, DEFAULT_H, DEFAULT_VIDEO,
+                    OVERLAY_JSON, OVERLAY_MP4, REPORT_JSON, WORK, analyze)
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-WEB = os.path.join(HERE, "web")
+def _app_dir() -> str:
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+HERE = _app_dir()
+# web 资源：打包后随 _MEIPASS 释放；源码运行时用同级 web/。
+_WEB_FROZEN = os.path.join(getattr(sys, "_MEIPASS", HERE), "web")
+WEB = _WEB_FROZEN if os.path.isdir(_WEB_FROZEN) else os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "web")
 PORT = 8765
 
 state = {
@@ -151,6 +161,18 @@ class Handler(BaseHTTPRequestHandler):
                 self._file(REPORT_JSON, "application/json; charset=utf-8")
             else:
                 self._json({})
+        elif path == "/api/export.csv":
+            if os.path.isfile(CSV_PATH):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/csv; charset=utf-8")
+                self.send_header("Content-Disposition",
+                                 'attachment; filename="tennis_shots.csv"')
+                self.send_header("Content-Length", str(os.path.getsize(CSV_PATH)))
+                self.end_headers()
+                with open(CSV_PATH, "rb") as fp:
+                    self.wfile.write(fp.read())
+            else:
+                self.send_error(404, "no csv yet")
         elif path == "/api/video":
             self._video_range(OVERLAY_MP4)
         elif path == "/api/source-video":

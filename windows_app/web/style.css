@@ -130,7 +130,95 @@ body {
   color: #6e7681; font-size: 11px;
 }
 
+.btn.ghost { background: transparent; }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+
+.tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--border); }
+.tab {
+  border: 0; background: transparent; color: var(--muted); cursor: pointer;
+  padding: 10px 20px; font-size: 14px; border-bottom: 2px solid transparent;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.panel { margin-top: 16px; }
+
+.live-card {
+  margin: 10px; padding: 12px; background: var(--panel2); border-radius: 8px;
+  color: var(--muted); font-size: 12px; min-height: 60px; line-height: 1.6;
+}
+.live-card .lc-title { color: var(--text); font-weight: 600; margin-bottom: 6px; }
+.live-card .lc-speed { color: var(--yellow); font-size: 20px; font-weight: 700; }
+.badge-in { color: var(--green); }
+.badge-out { color: var(--red); }
+.badge-uncertain { color: var(--orange); }
+
+/* 逐拍表格 */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+table#shotTable { width: 100%; border-collapse: collapse; font-size: 13px; }
+table#shotTable th, table#shotTable td {
+  padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+table#shotTable th { background: var(--panel2); color: var(--muted); font-weight: 500; }
+table#shotTable tbody tr:hover { background: rgba(88,166,255,.06); }
+table#shotTable tbody tr { cursor: pointer; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* 方格图 */
+.court-layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: 16px; }
+.court-left { min-width: 0; }
+.court-controls { display: flex; gap: 18px; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+.court-controls label { cursor: pointer; }
+.legend { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 24px; height: 8px; border-radius: 4px; }
+.lg-fast { background: var(--red); }
+.lg-slow { background: #3b82f6; }
+#courtCanvas { width: 100%; background: #12251c; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+.court-caption { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.zone-stats { padding: 10px 14px; }
+.zone-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.zone-row .zbar { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+/* 发球专项 */
+.serve-panel { display: grid; gap: 16px; }
+.serve-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.serve-note {
+  background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 14px; color: var(--muted); font-size: 13px; line-height: 1.7;
+}
+.serve-zones { display: flex; flex-wrap: wrap; gap: 10px; }
+.serve-zone-chip { padding: 8px 14px; background: var(--panel2); border-radius: 6px; font-size: 13px; }
+.serve-zone-chip b { color: var(--yellow); }
+
+/* 弹窗 */
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.7); }
+.modal-box {
+  position: relative; width: min(720px, 92vw); max-height: 88vh; overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.6);
+}
+.modal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+}
+.modal-head h2 { margin: 0; font-size: 17px; }
+.modal-foot { padding: 14px 20px; text-align: right; border-top: 1px solid var(--border); }
+.guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+.guide-item { background: var(--panel2); border-radius: 8px; padding: 14px; }
+.guide-item .gi { color: var(--accent); font-size: 18px; margin-right: 8px; }
+.guide-item p { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.guide-note { padding: 0 20px 16px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.guide-note b { color: var(--text); }
+.speed-explain { padding: 20px; display: grid; gap: 12px; }
+.se-item { border-left: 3px solid var(--accent); background: var(--panel2); padding: 12px 14px; border-radius: 0 8px 8px 0; }
+.se-item b { color: var(--text); }
+.se-item p { color: var(--muted); font-size: 12px; margin: 6px 0 0; line-height: 1.6; }
+.se-item em { color: var(--yellow); font-style: normal; }
+.modal-note { padding: 0 20px 20px; color: var(--muted); font-size: 12px; }
+
 @media (max-width: 900px) {
-  .workspace { grid-template-columns: 1fr; }
-  .summary { grid-template-columns: repeat(2, 1fr); }
+  .workspace, .court-layout { grid-template-columns: 1fr; }
+  .summary, .serve-cards { grid-template-columns: repeat(2, 1fr); }
+  .guide-grid { grid-template-columns: 1fr; }
 }

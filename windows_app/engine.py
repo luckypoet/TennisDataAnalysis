@@ -15,29 +15,144 @@ import cv2
 import imageio_ffmpeg
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-SCRIPTS = os.path.join(ROOT, "scripts")
-sys.path.insert(0, SCRIPTS)
+def _app_dir() -> str:
+    """运行目录：打包后为 exe 所在目录，开发时为 windows_app 目录。"""
+    if getattr(sys, "frozen", False):
+        return os.path.dirname(sys.executable)
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+HERE = _app_dir()
+# 源码运行时的项目根（用于定位 scripts/ 参考实现）
+SRC_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS = os.path.join(SRC_ROOT, "scripts")
+
+# 打包时这些算法模块与 engine.py 同级，被 PyInstaller 静态分析收进归档，
+# 无需手动改 sys.path；源码运行时把它们从 scripts/ 复制到了同级目录，同样可直接导入。
 
 from fit_real import build_camera, build_segments2, solve_focal  # noqa: E402
 from ref_fitter import (INIT_STEP, RADIUS, fit_trajectory,  # noqa: E402
                         predict_pixels, rk4_step)
 from render_overlay_video import draw_overlay, load_fonts  # noqa: E402
 
+# 打包环境下 imageio_ffmpeg 的自动探测会失败，显式指向随包二进制。
+if getattr(sys, "frozen", False):
+    _bundle = getattr(sys, "_MEIPASS", HERE)
+    _ffmpeg = os.path.join(_bundle, "imageio_ffmpeg", "binaries",
+                           "ffmpeg-win-x86_64-v9.0.2.exe")
+    if os.path.isfile(_ffmpeg):
+        os.environ["IMAGEIO_FFMPEG_EXE"] = _ffmpeg
+
+# 工作目录放在 exe 同级 work/，可写；安装时由安装器创建。
 WORK = os.path.join(HERE, "work")
 OVERLAY_JSON = os.path.join(WORK, "overlay.json")
 OVERLAY_MP4 = os.path.join(WORK, "overlay.mp4")
 REPORT_JSON = os.path.join(WORK, "report.json")
+CSV_PATH = os.path.join(WORK, "shots.csv")
 
-DEFAULT_VIDEO = "E:/网球/app开发素材/德约科维奇训练2.mp4"
-DEFAULT_ANN = os.path.join(ROOT, "datasets", "annotations",
-                           "德约科维奇训练2.annotation.json")
-DEFAULT_H = os.path.join(ROOT, "datasets", "benchmarks", "homography.npy")
+# 随包素材：优先 exe 同级 assets/（安装器写入），回退到开发路径。
+ASSETS = os.path.join(HERE, "assets")
+_DEV_VIDEO = "E:/网球/app开发素材/德约科维奇训练2.mp4"
+DEFAULT_VIDEO = (os.path.join(ASSETS, "demo.mp4") if os.path.isfile(os.path.join(ASSETS, "demo.mp4"))
+                 else _DEV_VIDEO)
+DEFAULT_ANN = (os.path.join(ASSETS, "demo.annotation.json")
+               if os.path.isfile(os.path.join(ASSETS, "demo.annotation.json"))
+               else os.path.join(SRC_ROOT, "datasets", "annotations",
+                                 "德约科维奇训练2.annotation.json"))
+DEFAULT_H = (os.path.join(ASSETS, "homography.npy")
+             if os.path.isfile(os.path.join(ASSETS, "homography.npy"))
+             else os.path.join(SRC_ROOT, "datasets", "benchmarks", "homography.npy"))
+
+# 附录 A：场地标准尺寸（米）。原点在网中点地面投影，X 沿场长，Y 沿场宽。
+COURT_HALF_LENGTH = 11.885      # 23.77 / 2
+SINGLES_HALF_WIDTH = 4.115      # 8.23 / 2
+DOUBLES_HALF_WIDTH = 5.485      # 10.97 / 2
+SERVICE_LINE = 6.40
+NET_HEIGHT = 0.914
+BALL_RADIUS = 0.0335
+# PRD §7.2：距线 5cm 以内标记"判定不确定"；纵向误差更大，底线方向更保守。
+LINE_UNCERTAIN_LAT = 0.05
+LINE_UNCERTAIN_LONG = 0.15
 
 
 def ensure_work() -> None:
     os.makedirs(WORK, exist_ok=True)
+
+
+def classify_landing(x: float, y: float) -> dict:
+    """落点界内判定 + 分区 + 距线距离。纵向（X/底线方向）更保守。"""
+    ax, ay = abs(x), abs(y)
+    dx_line = COURT_HALF_LENGTH - ax       # 到最近底线（纵向）
+    dy_line = SINGLES_HALF_WIDTH - ay      # 到最近单打边线（横向）
+
+    if dx_line < -LINE_UNCERTAIN_LONG or dy_line < -LINE_UNCERTAIN_LAT:
+        verdict = "out"
+    elif dx_line <= LINE_UNCERTAIN_LONG or dy_line <= LINE_UNCERTAIN_LAT:
+        verdict = "uncertain"               # 含压线与近线球
+    else:
+        verdict = "in"
+
+    if ay > SINGLES_HALF_WIDTH and ay <= DOUBLES_HALF_WIDTH:
+        zone = "双打边线区"
+    elif ax > COURT_HALF_LENGTH:
+        zone = "底线外"
+    elif ax <= SERVICE_LINE:
+        zone = "发球区"
+    else:
+        zone = "底线区"
+
+    return {
+        "in_bounds": verdict,
+        "zone": zone,
+        "dist_to_baseline_m": round(dx_line, 3),
+        "dist_to_sideline_m": round(dy_line, 3),
+        "dist_to_line_m": round(min(abs(dx_line), abs(dy_line)), 3),
+    }
+
+
+def confidence_level(conf: float, rmse_px: float) -> str:
+    """逐拍置信度分级。PRD §8.3：低置信度不计入统计汇总。"""
+    score = conf * 0.7 + max(0.0, 1.0 - rmse_px / 6.0) * 0.3
+    if score >= 0.60:
+        return "high"
+    if score >= 0.35:
+        return "medium"
+    return "low"
+
+
+def infer_serve_zone(x: float, y: float) -> str | None:
+    """仅按落点区域推断发球区落点位置，非严格发球事件识别。"""
+    if abs(x) > SERVICE_LINE or abs(y) > SINGLES_HALF_WIDTH:
+        return None
+    side = "左" if x < 0 else "右"
+    # Y 符号随机位可能翻转，这里只给相对区域名并标注为推断。
+    if abs(y) < 0.9:
+        return f"{side}中路/T点"
+    if abs(y) < 2.6:
+        return f"{side}内角/中路"
+    return f"{side}外角"
+
+
+def write_csv(shots: list[dict]) -> None:
+    """导出逐拍数据 CSV（UTF-8 BOM，Excel 直接打开）。"""
+    import csv
+    header = ["id", "hit_frame", "bounce_frame", "hitter", "stroke",
+              "speed_out_kmh", "speed_pre_kmh", "speed_avg_kmh",
+              "landing_x_m", "landing_y_m", "in_bounds", "zone",
+              "dist_to_line_m", "confidence", "confidence_level",
+              "rmse_px", "frame_align_error_px"]
+    with open(CSV_PATH, "w", encoding="utf-8-sig", newline="") as fp:
+        w = csv.writer(fp)
+        w.writerow(header)
+        for s in shots:
+            w.writerow([
+                s["id"], s["hit_frame"], s["bounce_frame"], s["hitter"], s["type"],
+                s["speed_out_kmh"], s["speed_pre_kmh"], s["speed_avg_kmh"],
+                s["landing_xy"][0], s["landing_xy"][1],
+                s["in_bounds"], s["zone"], s["dist_to_line_m"],
+                s["confidence"], s["confidence_level"], s["rmse_px"],
+                s["frame_align_error_px"],
+            ])
 
 
 def _project_overlay(cam, seg, result, fps, balls, shot_id):
@@ -61,6 +176,7 @@ def _project_overlay(cam, seg, result, fps, balls, shot_id):
             continue
         pts.append({"frame": fr, "t": round(t, 4),
                     "u": round(p[0], 2), "v": round(p[1], 2),
+                    "x": round(s[0], 3), "y": round(s[1], 3),
                     "z": round(s[2], 3)})
 
     lx, ly = result.landing_xy
@@ -70,6 +186,11 @@ def _project_overlay(cam, seg, result, fps, balls, shot_id):
     if pts and hit_obs:
         align = round(math.hypot(pts[0]["u"] - hit_obs[0],
                                  pts[0]["v"] - hit_obs[1]), 2)
+
+    landing = classify_landing(lx, ly)
+    conf = round(result.confidence, 3)
+    rmse = round(result.rmse_px, 2)
+    level = confidence_level(conf, rmse)
 
     return {
         "id": shot_id,
@@ -82,8 +203,13 @@ def _project_overlay(cam, seg, result, fps, balls, shot_id):
         "speed_avg_kmh": round(result.speed_average_kmh, 1),
         "landing_px": [round(lu, 2), round(lv, 2)],
         "landing_xy": [round(lx, 4), round(ly, 4)],
-        "rmse_px": round(result.rmse_px, 2),
-        "confidence": round(result.confidence, 3),
+        "in_bounds": landing["in_bounds"],
+        "zone": landing["zone"],
+        "dist_to_line_m": landing["dist_to_line_m"],
+        "serve_zone": infer_serve_zone(lx, ly),
+        "confidence": conf,
+        "confidence_level": level,
+        "rmse_px": rmse,
         "frame_align_error_px": align,
         "points": pts,
     }
@@ -187,19 +313,47 @@ def analyze(video_path: str, ann_path: str, h_path: str, progress) -> dict:
     progress(60, "渲染叠加视频")
     _render(video_path, payload, progress)
 
-    with open(OVERLAY_JSON, "w", encoding="utf-8") as fp:
-        json.dump(payload, fp, ensure_ascii=False, indent=2)
+    # 统计汇总只用高置信度拍（PRD §8.3）。
+    trusted = [s for s in shots if s["confidence_level"] != "low"]
+    trusted = trusted or shots
+    in_shots = [s for s in trusted if s["in_bounds"] == "in"]
+    serve_shots = [s for s in trusted if s["serve_zone"]]
+
+    zone_counts: dict[str, int] = {}
+    for s in trusted:
+        zone_counts[s["zone"]] = zone_counts.get(s["zone"], 0) + 1
 
     summary = {
         "n_shots": len(shots),
         "n_converged": len(shots),
-        "speed_out_mean": round(sum(s["speed_out_kmh"] for s in shots) / len(shots), 1),
+        "n_trusted": len(trusted),
+        "speed_out_mean": round(sum(s["speed_out_kmh"] for s in trusted) / len(trusted), 1),
+        "speed_pre_mean": round(sum(s["speed_pre_kmh"] for s in trusted) / len(trusted), 1),
+        "speed_avg_mean": round(sum(s["speed_avg_kmh"] for s in trusted) / len(trusted), 1),
         "rmse_mean": round(sum(s["rmse_px"] for s in shots) / len(shots), 2),
+        "in_rate": round(len(in_shots) / len(trusted) * 100, 1),
+        "zone_counts": zone_counts,
+        "serve": {
+            "n": len(serve_shots),
+            "mean_kmh": (round(sum(s["speed_out_kmh"] for s in serve_shots) /
+                               len(serve_shots), 1) if serve_shots else None),
+            "max_kmh": (round(max(s["speed_out_kmh"] for s in serve_shots), 1)
+                        if serve_shots else None),
+            "zones": {z: sum(1 for s in serve_shots if s["serve_zone"] == z)
+                      for z in sorted({s["serve_zone"] for s in serve_shots})},
+            "note": "当前素材未标注发球事件，落点位于发球区的拍按区域推断，仅供参考",
+        },
         "focal_px": payload["focal_px"],
         "frames_overlayed": payload["frames_overlayed"],
+        "precision_note": "低置信度拍不计入统计；球速未经雷达枪验证",
     }
+
+    payload["summary"] = summary
+    with open(OVERLAY_JSON, "w", encoding="utf-8") as fp:
+        json.dump(payload, fp, ensure_ascii=False, indent=2)
     with open(REPORT_JSON, "w", encoding="utf-8") as fp:
         json.dump(summary, fp, ensure_ascii=False, indent=2)
+    write_csv(shots)
 
     progress(100, "完成")
     return summary
