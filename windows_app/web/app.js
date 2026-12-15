@@ -276,6 +276,12 @@
     video.load();
   }
 
+  function setProgress(pct, message) {
+    $('progressMsg').textContent = message || '';
+    $('progressPct').textContent = `${pct || 0}%`;
+    $('progressBar').style.width = `${pct || 0}%`;
+  }
+
   function poll() {
     if (polling) return;
     progressPanel.classList.remove('hidden');
@@ -283,13 +289,13 @@
     polling = setInterval(async () => {
       try {
         const s = await getJSON('/api/status');
-        $('progressMsg').textContent = s.message || '';
-        $('progressPct').textContent = `${s.pct || 0}%`;
-        $('progressBar').style.width = `${s.pct || 0}%`;
+        setProgress(s.pct || 0, s.message || '');
         if (s.error) { setError(s.error); finishPoll(); return; }
         if (!s.running && s.pct === 100) {
           finishPoll(); setError(null);
           await loadOverlay(); reloadVideo();
+          await refreshProject();
+          $('wfRun').className = 'wf-step done';
         }
       } catch (e) {
         setError('状态查询失败: ' + e.message); finishPoll();
@@ -303,14 +309,77 @@
     setTimeout(() => progressPanel.classList.add('hidden'), 600);
   }
 
+  // ---- 选视频闭环 ----
+  async function refreshProject() {
+    try {
+      const info = await getJSON('/api/project');
+      $('wfVideo').className = 'wf-step' + (info.video ? ' done' : ' active');
+      $('wfAnn').className = 'wf-step' + (info.annotation ? ' done' : (info.video ? ' active' : ''));
+      $('wfRun').className = 'wf-step';
+      if (!info.demo) {
+        const m = info.video_meta;
+        $('sourceLabel').textContent = m
+          ? `当前：${m.width}×${m.height} @ ${m.fps}fps · ${m.frames}帧`
+          : '当前：自建项目视频';
+      } else {
+        $('sourceLabel').textContent = '当前：内置示例视频';
+      }
+      return info;
+    } catch (e) { return null; }
+  }
+
+  $('videoFile').addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    setError(null);
+    setProgress(0, '上传视频…');
+    progressPanel.classList.remove('hidden');
+    runBtn.disabled = true;
+    try {
+      const r = await fetch('/api/project/video', {
+        method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: f
+      });
+      const d = await r.json();
+      if (!d.ok) { setError(d.error || '上传失败'); finishPoll(); return; }
+      const m = d.video_meta;
+      setProgress(100, `视频就绪 ${m.width}×${m.height} @ ${m.fps}fps`);
+      await refreshProject();
+      // 上传后清空旧叠加结果，避免显示示例视频的分析。
+      $('emptyHint') && ($('emptyHint').style.display = '');
+      reloadVideo();
+      setTimeout(() => progressPanel.classList.add('hidden'), 800);
+      runBtn.disabled = false;
+      setError(null);
+      $('annotateBtn').click();  // 自动进入标注
+    } catch (err) {
+      setError('上传失败: ' + err.message); finishPoll();
+    }
+  });
+
+  $('annotateBtn').addEventListener('click', () => { window.open('/annotator?app=1', '_blank'); });
+  $('resetBtn').addEventListener('click', async () => {
+    try {
+      await fetch('/api/project/reset', {method:'POST'});
+      await refreshProject();
+      reloadVideo();
+      setError(null);
+    } catch (e) { setError('恢复失败: ' + e.message); }
+  });
+
   runBtn.addEventListener('click', async () => {
     setError(null);
+    const info = await refreshProject();
+    if (info && !info.demo && !info.homography) {
+      setError('还未完成标注标定：请先点「去标注」标记球场角点和球，再保存。');
+      return;
+    }
     try {
       const r = await fetch('/api/analyze', {
         method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}'
       });
       const d = await r.json();
       if (!d.ok) { setError(d.error || '无法启动分析'); return; }
+      $('wfRun').className = 'wf-step active';
       poll();
     } catch (e) { setError('请求失败: ' + e.message); }
   });
@@ -356,7 +425,8 @@
     video.muted = true; $('muteBtn').textContent = '🔇';
     try {
       const cfg = await getJSON('/api/config');
-      $('configLine').textContent = `视频: ${cfg.video} · 标注: ${cfg.annotation.split('/').pop()}`;
+      $('configLine').textContent = `视频: ${cfg.video.split('/').pop()} · 标注: ${cfg.annotation.split('/').pop()}`;
+      await refreshProject();
       await getJSON('/api/health');
     } catch (e) { setError('本地服务异常: ' + e.message); }
     try {

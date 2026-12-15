@@ -35,13 +35,22 @@ from ref_fitter import (INIT_STEP, RADIUS, fit_trajectory,  # noqa: E402
                         predict_pixels, rk4_step)
 from render_overlay_video import draw_overlay, load_fonts  # noqa: E402
 
-# 打包环境下 imageio_ffmpeg 的自动探测会失败，显式指向随包二进制。
-if getattr(sys, "frozen", False):
-    _bundle = getattr(sys, "_MEIPASS", HERE)
-    _ffmpeg = os.path.join(_bundle, "imageio_ffmpeg", "binaries",
-                           "ffmpeg-win-x86_64-v9.0.2.exe")
-    if os.path.isfile(_ffmpeg):
+# 显式指向 imageio_ffmpeg 自带二进制，避免打包环境下自动探测失败。
+# 源码模式与打包模式都设置，保证本地服务子进程也能拿到 ffmpeg。
+_bundle = getattr(sys, "_MEIPASS", None)
+_candidates = []
+if _bundle:
+    _candidates.append(os.path.join(_bundle, "imageio_ffmpeg", "binaries",
+                                    "ffmpeg-win-x86_64-v9.0.2.exe"))
+try:
+    import imageio_ffmpeg as _iff
+    _candidates.append(_iff.get_ffmpeg_exe())
+except Exception:
+    pass
+for _ffmpeg in _candidates:
+    if _ffmpeg and os.path.isfile(_ffmpeg):
         os.environ["IMAGEIO_FFMPEG_EXE"] = _ffmpeg
+        break
 
 # 工作目录放在 exe 同级 work/，可写；安装时由安装器创建。
 WORK = os.path.join(HERE, "work")
@@ -63,6 +72,25 @@ DEFAULT_H = (os.path.join(ASSETS, "homography.npy")
              if os.path.isfile(os.path.join(ASSETS, "homography.npy"))
              else os.path.join(SRC_ROOT, "datasets", "benchmarks", "homography.npy"))
 
+# 用户项目工作区：选视频闭环的数据都落在这里，与内置示例隔离。
+PROJECT = os.path.join(WORK, "project")
+PROJECT_VIDEO = os.path.join(PROJECT, "video.mp4")
+PROJECT_ANN = os.path.join(PROJECT, "annotation.json")
+PROJECT_H = os.path.join(PROJECT, "homography.npy")
+
+# 地面关键点世界坐标（米），与标注工具 WORLD 一致。
+WORLD_PT = {
+    "K0": (-11.885, -5.485), "K1": (-11.885, 5.485),
+    "K2": (11.885, 5.485),   "K3": (11.885, -5.485),
+    "K4": (-11.885, -4.115), "K5": (-11.885, 4.115),
+    "K6": (11.885, 4.115),   "K7": (-11.885, -4.115),
+    "K8": (-6.40, -4.115),   "K9": (-6.40, 4.115),
+    "K10": (6.40, 4.115),    "K11": (6.40, -4.115),
+    "K12": (-6.40, -5.485),  "K13": (-6.40, 5.485),
+    "K14": (6.40, 5.485),    "K15": (-6.40, -5.485),
+    "K16": (-6.40, 0.0),     "K17": (6.40, 0.0),
+}
+
 # 附录 A：场地标准尺寸（米）。原点在网中点地面投影，X 沿场长，Y 沿场宽。
 COURT_HALF_LENGTH = 11.885      # 23.77 / 2
 SINGLES_HALF_WIDTH = 4.115      # 8.23 / 2
@@ -77,6 +105,50 @@ LINE_UNCERTAIN_LONG = 0.15
 
 def ensure_work() -> None:
     os.makedirs(WORK, exist_ok=True)
+    os.makedirs(PROJECT, exist_ok=True)
+
+
+def video_meta(path: str) -> dict:
+    """读取视频元信息：宽、高、fps、帧数、时长。失败抛 RuntimeError。"""
+    if not os.path.isfile(path):
+        raise RuntimeError(f"视频文件不存在: {path}")
+    cap = cv2.VideoCapture(path)
+    if not cap.isOpened():
+        raise RuntimeError(f"无法打开视频: {path}")
+    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    cap.release()
+    if w <= 0 or h <= 0:
+        raise RuntimeError("无法读取视频尺寸")
+    return {"width": w, "height": h, "fps": round(float(fps), 3),
+            "frames": n, "duration_s": round(n / float(fps), 2) if fps else 0}
+
+
+def solve_project_homography(ann_path: str, out_path: str | None = None) -> dict:
+    """从标注的球场角点求单应矩阵 H（world->pixel），保存为 npy。
+
+    返回质量报告：角点数、像素残差、逆映射误差。少于 4 点直接报错。
+    """
+    with open(ann_path, encoding="utf-8") as fp:
+        ann = json.load(fp)
+    pts = ann.get("court_points", {})
+    labels = [k for k in WORLD_PT if k in pts]
+    if len(labels) < 4:
+        raise RuntimeError(f"球场角点不足（{len(labels)}/4），请先用标注工具标至少 4 个 K 点")
+    src = np.array([WORLD_PT[k] for k in labels], np.float32).reshape(-1, 1, 2)
+    dst = np.array([pts[k] for k in labels], np.float32).reshape(-1, 1, 2)
+    H, _mask = cv2.findHomography(src, dst, cv2.LMEDS)
+    if H is None:
+        raise RuntimeError("单应矩阵求解失败，检查角点是否共线或重复")
+    proj = cv2.perspectiveTransform(src, H).reshape(-1, 2)
+    residual = float(np.linalg.norm(proj - dst.reshape(-1, 2), axis=1).mean())
+    out = out_path or PROJECT_H
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    np.save(out, H)
+    return {"n_points": len(labels), "pixel_residual_px": round(residual, 2),
+            "homography": out}
 
 
 def classify_landing(x: float, y: float) -> dict:
@@ -274,8 +346,10 @@ def analyze(video_path: str, ann_path: str, h_path: str, progress) -> dict:
     progress(3, "读取标注与标定")
     ann = json.load(open(ann_path, encoding="utf-8"))
     H = np.load(h_path).tolist()
-    cx, cy = 960.0, 540.0
-    fps = float(ann.get("video", {}).get("fps", 30.0))
+    # 相机主点取视频画面中心，适配任意分辨率（不再硬编码 960x540）。
+    meta = video_meta(video_path)
+    cx, cy = meta["width"] / 2.0, meta["height"] / 2.0
+    fps = float(ann.get("video", {}).get("fps", meta["fps"]))
     balls = {int(k): v["points"][0] for k, v in ann["balls"].items()}
 
     progress(8, "求解相机")

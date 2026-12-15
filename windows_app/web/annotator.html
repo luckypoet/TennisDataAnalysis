@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>网球视频标注工具 · Tennis Annotator</title>
+<style>
+  :root {
+    --bg: #14181f; --panel: #1d232d; --line: #2c3442; --fg: #e6ebf2;
+    --muted: #8b97a8; --accent: #4ea1ff; --ok: #3ecf8e; --warn: #ffb648;
+    --danger: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+         background: var(--bg); color: var(--fg); font-size: 14px; }
+  header { padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line);
+           display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header .badge { font-size: 12px; color: var(--muted); }
+  button { background: var(--panel); color: var(--fg); border: 1px solid var(--line);
+           border-radius: 6px; padding: 6px 11px; cursor: pointer; font-size: 13px; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: #06121f; border-color: var(--accent); font-weight: 600; }
+  button.active { background: var(--accent); color: #06121f; border-color: var(--accent); }
+  button.danger { color: var(--danger); }
+  .wrap { display: flex; height: calc(100vh - 53px); }
+  .stage { flex: 1; position: relative; display: flex; flex-direction: column;
+           align-items: center; justify-content: center; overflow: hidden; padding: 12px; }
+  #canvas { max-width: 100%; max-height: calc(100vh - 140px); background: #000;
+            box-shadow: 0 4px 24px rgba(0,0,0,.5); cursor: crosshair; }
+  .controls { width: 100%; max-width: 1100px; display: flex; align-items: center;
+              gap: 8px; padding-top: 10px; flex-wrap: wrap; }
+  .controls input[type=range] { flex: 1; min-width: 200px; }
+  .controls .t { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 118px; }
+  aside { width: 320px; background: var(--panel); border-left: 1px solid var(--line);
+          padding: 14px; overflow-y: auto; }
+  aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px;
+             color: var(--muted); margin: 16px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 5px; }
+  aside h2:first-child { margin-top: 0; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .modes button { padding: 7px 4px; font-size: 12px; }
+  .hint { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 8px 0; }
+  .kv { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0;
+        border-bottom: 1px dashed var(--line); }
+  .kv span:last-child { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .list { font-size: 12px; max-height: 190px; overflow-y: auto; }
+  .list div { padding: 3px 6px; border-bottom: 1px solid var(--line); display: flex;
+              justify-content: space-between; cursor: pointer; }
+  .list div:hover { background: #26303d; }
+  .del { color: var(--danger); }
+  .file { display: none; }
+  label.btn { display: inline-block; }
+  #status { color: var(--ok); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>网球视频标注工具</h1>
+  <span class="badge" id="videoname">未加载视频</span>
+  <label class="btn primary"><input type="file" id="file" accept="video/*" class="file">加载视频</label>
+  <label class="badge" id="fpsWrap">帧率 <input type="number" id="fpsInput" value="30" min="1" max="240" step="0.001" style="width:64px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:2px 5px;"></label>
+  <button id="loadjson">导入标注</button>
+  <button id="export" class="primary">导出 JSON</button>
+  <button id="backHome" style="display:none">← 返回解析</button>
+  <span id="status"></span>
+</header>
+<div class="wrap">
+  <div class="stage">
+    <canvas id="canvas" width="960" height="540"></canvas>
+    <div class="controls">
+      <button id="prev">◀ 上一帧</button>
+      <button id="play">▶ 播放</button>
+      <button id="next">下一帧 ▶</button>
+      <input type="range" id="seek" min="0" max="100" value="0">
+      <span class="t" id="time">帧 0 / 0 · 0.000s</span>
+      <button id="stepback">-10帧</button>
+      <button id="stepfwd">+10帧</button>
+    </div>
+  </div>
+  <aside>
+    <h2>标注模式</h2>
+    <div class="modes">
+      <button data-mode="court" class="active">球场角点</button>
+      <button data-mode="lineIntersect">线交点(画面外角)</button>
+      <button data-mode="ball">球位置</button>
+      <button data-mode="hit">击球帧</button>
+      <button data-mode="bounce">弹跳帧</button>
+    </div>
+    <p class="hint" id="modehint"></p>
+    <label id="uncertainWrap" style="display:none;font-size:12px;color:var(--warn);margin:6px 0;">
+      <input type="checkbox" id="uncertain"> 该事件时间不确定（触球/触地帧模糊）
+    </label>
+    <label id="autoNextWrap" style="display:none;font-size:12px;color:var(--accent);margin:6px 0;">
+      <input type="checkbox" id="autoNext" checked> 标注后自动跳到下一帧
+    </label>
+    <h2>当前帧标注</h2>
+    <div class="list" id="curframe"></div>
+    <h2>统计</h2>
+    <div class="kv"><span>球场角点</span><span id="n_court">0</span></div>
+    <div class="kv"><span>球位置帧</span><span id="n_ball">0</span></div>
+    <div class="kv"><span>击球事件</span><span id="n_hit">0</span></div>
+    <div class="kv"><span>弹跳事件</span><span id="n_bounce">0</span></div>
+    <h2>角点列表（世界坐标见下）</h2>
+    <div class="list" id="courtlist"></div>
+    <p class="hint">角点命名遵循开发文档 §5.1：K0–K3 双打角点、K4–K7 单打角点、K8–K11 发球线×单打边线、K16/K17 中点。按地面 8 个角点标定即可求单应矩阵。</p>
+    <h2>回合分组</h2>
+    <div class="kv"><span>当前回合</span><span id="cur_rally">R1</span></div>
+    <button id="newrally">＋ 新建下一回合</button>
+    <p class="hint" id="rallyhint">开始一个新回合时点击。事件与球位置会自动归入当前回合。</p>
+    <button id="undo" class="danger">撤销上一步</button>
+    <button id="clearframe" class="danger">清空当前帧</button>
+  </aside>
+</div>
+<video id="video" style="display:none"></video>
+<input type="file" id="jsonfile" accept="application/json" class="file">
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const video = document.getElementById('video');
+const seek = document.getElementById('seek');
+const statusEl = document.getElementById('status');
+let mode = 'court';
+let fps = 30, duration = 0, frameCount = 0;
+let playing = false;
+let history = [];
+let rally = 1;
+let linePts = [];   // temp points for line-intersection mode
+
+// intersection of line(p1,p2) and line(p3,p4); may lie outside the image.
+function lineIntersection(p1,p2,p3,p4){
+  const a1=p2[1]-p1[1], b1=p1[0]-p2[0], c1=p2[0]*p1[1]-p1[0]*p2[1];
+  const a2=p4[1]-p3[1], b2=p3[0]-p4[0], c2=p4[0]*p3[1]-p3[0]*p4[1];
+  const det=a1*b2-a2*b1;
+  if(Math.abs(det)<1e-9) return null;
+  return [Math.round((b1*c2-b2*c1)/det), Math.round((a2*c1-a1*c2)/det)];
+}
+
+const ann = {
+  video: { file: '', fps: 30, width: 1920, height: 1080, duration_s: 0 },
+  court_points: {},          // id -> [u,v]  (pixel coords on the reference frame)
+  court_frame: 0,            // frame index used for court annotation
+  balls: {},                 // frame -> [[u,v], ...]  (1 or 2 pts if motion blur)
+  events: [],                // {frame, t, type, uncertain}
+  scene_tags: { lighting:'daylight', surface:'hard', camera:'baseline_high',
+                fps:30, off_standard:false }
+};
+
+const HINTS = {
+  court: '直接点击可见的地面角点。用上方下拉选 K 编号。可见的点用这个模式。',
+  lineIntersect: '用于画面外的场角（如近端 K0/K1、远端被挡的角）。依次点 4 下：①底线可见段上一点 ②底线可见段另一点 ③边线可见段上一点 ④边线可见段另一点。工具求两线交点（可落在画面外）并写入所选 K 编号。',
+  ball: '逐帧点击球心；运动模糊时点击条带两端（两点）。开启"自动下一帧"后可连续快速标注。',
+  hit:  '在拍面触球的那一帧，点击球的实际像素位置（不是任意位置）。不确定时勾选 uncertain。',
+  bounce: '在球触地的那一帧，点击球落点的实际像素位置——这是落点真值的来源，必须点在球上。'
+};
+
+// world coords for ground keypoints (X along court length, Y across, from geometry.cpp)
+const WORLD = {
+  K0:[-11.885,-5.485], K1:[-11.885,5.485], K2:[11.885,5.485], K3:[11.885,-5.485],
+  K4:[-11.885,-4.115], K5:[-11.885,4.115], K6:[11.885,4.115], K7:[11.885,-4.115],
+  K8:[-6.40,-4.115], K9:[-6.40,4.115], K10:[6.40,4.115], K11:[6.40,-4.115],
+  K12:[-6.40,-5.485], K13:[-6.40,5.485], K14:[6.40,5.485], K15:[6.40,-5.485],
+  K16:[-6.40,0], K17:[6.40,0]
+};
+let courtId = 'K0';
+
+// build a small selector for court point id
+const idSel = document.createElement('select');
+Object.keys(WORLD).forEach(k => { const o=document.createElement('option'); o.value=k; o.textContent=k; idSel.appendChild(o); });
+document.querySelector('aside h2').parentNode.insertBefore(idSel, document.querySelector('.modes'));
+idSel.style.cssText = 'width:100%;margin-bottom:8px;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:6px;border-radius:6px;';
+idSel.onchange = () => { courtId = idSel.value; };
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('active', b.dataset.mode===m));
+  document.getElementById('modehint').textContent = HINTS[m];
+  idSel.style.display = (m==='court'||m==='lineIntersect') ? 'block' : 'none';
+  document.getElementById('uncertainWrap').style.display =
+    (m==='hit'||m==='bounce') ? 'block' : 'none';
+  document.getElementById('autoNextWrap').style.display =
+    (m==='ball') ? 'block' : 'none';
+  linePts = [];
+}
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
+setMode('court');
+
+// App 集成模式：/?annotator 或 ?app=1 时，导出改为保存到本地服务，
+// 并自动加载已上传的项目视频与标注。独立打开时行为不变（下载 JSON）。
+const params = new URLSearchParams(location.search);
+const APP_MODE = params.get('app') === '1' || location.pathname === '/annotator';
+if (APP_MODE) {
+  document.getElementById('export').textContent = '保存到 App';
+  document.getElementById('backHome').style.display = '';
+  document.getElementById('backHome').onclick = () => { location.href = '/'; };
+}
+
+const fpsInput = document.getElementById('fpsInput');
+function applyFps() {
+  const v = parseFloat(fpsInput.value);
+  if (isFinite(v) && v > 0) {
+    fps = v;
+    frameCount = Math.round(duration * fps);
+    ann.video.fps = fps; ann.scene_tags.fps = fps;
+    seek.max = Math.max(1, frameCount);
+    status('帧率设为 '+fps+' fps，共 '+frameCount+' 帧');
+    draw();
+  }
+}
+fpsInput.onchange = applyFps;
+
+document.getElementById('file').onchange = e => {
+  const f = e.target.files[0]; if(!f) return;
+  video.src = URL.createObjectURL(f);
+  ann.video.file = f.name;
+  document.getElementById('videoname').textContent = f.name;
+};
+video.onloadedmetadata = () => {
+  // 优先用输入框里的帧率（可由 /api/project 元信息预填），否则 30。
+  const v = parseFloat(fpsInput.value);
+  fps = (isFinite(v) && v > 0) ? v : 30;
+  duration = video.duration;
+  frameCount = Math.round(duration * fps);
+  ann.video.fps = fps; ann.video.width = video.videoWidth;
+  ann.video.height = video.videoHeight; ann.video.duration_s = duration;
+  ann.scene_tags.fps = fps;
+  seek.max = Math.max(1, frameCount);
+  status('视频就绪：'+video.videoWidth+'x'+video.videoHeight+' '+duration.toFixed(2)+'s @ '+fps+'fps');
+  draw();
+};
+
+// App 模式：加载项目视频元信息 + 已有标注。
+if (APP_MODE) {
+  fetch('/api/project').then(r => r.json()).then(info => {
+    if (!info.video) {
+      status('请先在首页点「选择视频」上传你的视频，再回来标注');
+      document.getElementById('videoname').textContent = '未选择视频（当前为示例）';
+    } else {
+      document.getElementById('videoname').textContent = '当前项目视频';
+    }
+    video.src = '/api/source-video?t=' + Date.now();
+    ann.video.file = 'video.mp4';
+    if (info.video_meta && info.video_meta.fps > 0) {
+      fpsInput.value = info.video_meta.fps;
+    }
+    if (info.annotation) {
+      fetch('/api/project/annotation.json').then(r => r.json()).then(a => {
+        Object.assign(ann, a);
+        fpsInput.value = ann.video && ann.video.fps ? ann.video.fps : fpsInput.value;
+        applyFps();
+        status('已载入已有标注（球 '+Object.keys(ann.balls||{}).length+' 帧）');
+      }).catch(()=>{});
+    }
+  }).catch(() => status('无法读取项目状态'));
+}
+
+function frameToTime(f) { return Math.min(duration, f / fps); }
+function currentFrame() { return Math.min(frameCount, Math.round(video.currentTime * fps)); }
+
+function seekToFrame(f) {
+  f = Math.max(0, Math.min(frameCount, f));
+  video.currentTime = frameToTime(f);
+}
+video.onseeked = draw;
+video.onpause = draw;
+
+function draw() {
+  if (video.readyState < 2) return;
+  const cw = canvas.width, ch = canvas.height;
+  ctx.drawImage(video, 0, 0, cw, ch);
+  const sx = cw / video.videoWidth, sy = ch / video.videoHeight;
+  const f = currentFrame();
+  // court points (only draw at their annotation frame context, but always show as reference)
+  ctx.font = '12px sans-serif';
+  for (const k in ann.court_points) {
+    const [u,v] = ann.court_points[k];
+    const x=u*sx, y=v*sy;
+    ctx.strokeStyle = '#4ea1ff'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#4ea1ff'; ctx.fillText(k, x+8, y-6);
+  }
+  // ball positions on this frame
+  const bp = ann.balls[f];
+  if (bp && bp.points) bp.points.forEach((p,i) => {
+    const x=p[0]*sx, y=p[1]*sy;
+    ctx.strokeStyle='#ffb648'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(x,y,7,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#ffb648'; ctx.fillText('B'+(i+1), x+9, y+14);
+  });
+  // line-intersection working points + preview
+  if (mode==='lineIntersect' && linePts.length) {
+    ctx.strokeStyle='#ff6b6b'; ctx.fillStyle='#ff6b6b'; ctx.lineWidth=2;
+    linePts.forEach((p,i)=>{
+      const x=p[0]*sx, y=p[1]*sy;
+      ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill();
+      ctx.fillText(String(i+1), x+7, y-7);
+    });
+    if (linePts.length>=2) {
+      ctx.beginPath(); ctx.moveTo(linePts[0][0]*sx,linePts[0][1]*sy);
+      ctx.lineTo(linePts[1][0]*sx,linePts[1][1]*sy); ctx.stroke();
+    }
+    if (linePts.length>=4) {
+      ctx.beginPath(); ctx.moveTo(linePts[2][0]*sx,linePts[2][1]*sy);
+      ctx.lineTo(linePts[3][0]*sx,linePts[3][1]*sy); ctx.stroke();
+      const it = lineIntersection(linePts[0],linePts[1],linePts[2],linePts[3]);
+      if (it) {
+        ctx.strokeStyle='#3ecf8e'; ctx.fillStyle='#3ecf8e';
+        ctx.beginPath(); ctx.arc(it[0]*sx,it[1]*sy,8,0,Math.PI*2); ctx.stroke();
+        ctx.fillText(courtId+' '+it[0]+','+it[1], it[0]*sx+10, it[1]*sy+4);
+      }
+    }
+  }
+  // events
+  ann.events.filter(e=>e.frame===f).forEach(e=>{
+    ctx.fillStyle = e.type==='hit' ? '#3ecf8e' : '#ff6b6b';
+    ctx.fillRect(6,6,120,22); ctx.fillStyle='#06121f';
+    ctx.fillText(e.type.toUpperCase()+(e.uncertain?'?':''),12,22);
+  });
+  document.getElementById('time').textContent =
+    `帧 ${f} / ${frameCount} · ${frameToTime(f).toFixed(3)}s`;
+  seek.value = f;
+  renderCurFrame(f);
+  updateStats();
+}
+
+function canvasToPixel(ev) {
+  const r = canvas.getBoundingClientRect();
+  const cx = (ev.clientX - r.left) * canvas.width / r.width;
+  const cy = (ev.clientY - r.top) * canvas.height / r.height;
+  return [Math.round(cx * video.videoWidth / canvas.width),
+          Math.round(cy * video.videoHeight / canvas.height)];
+}
+
+canvas.onclick = ev => {
+  if (video.readyState < 2) return;
+  const p = canvasToPixel(ev), f = currentFrame(), t = frameToTime(f);
+  history.push(JSON.stringify(ann));
+  const autoNext = document.getElementById('autoNext').checked;
+  if (mode==='court') { ann.court_points[courtId]=p; ann.court_frame=f; }
+  else if (mode==='lineIntersect') {
+    linePts.push(p);
+    if (linePts.length===4) {
+      const it = lineIntersection(linePts[0],linePts[1],linePts[2],linePts[3]);
+      if (it) { ann.court_points[courtId]=it; ann.court_frame=f; status(courtId+' 交点='+it[0]+','+it[1]); }
+      else status('两条线近乎平行，求交失败，请重新点');
+      linePts=[];
+    } else status('线交点：已点 '+linePts.length+'/4（底线两点→边线两点）');
+  }
+  else if (mode==='ball') {
+    if (!ann.balls[f]) ann.balls[f]={rally:rally, points:[]};
+    if (ann.balls[f].rally!==rally) ann.balls[f]={rally:rally, points:[]};
+    if (ann.balls[f].points.length>=2) ann.balls[f]={rally:rally, points:[]};
+    ann.balls[f].points.push(p);
+    if (autoNext && ann.balls[f].points.length===1) { draw(); seekToFrame(f+1); return; }
+  } else if (mode==='hit'||mode==='bounce') {
+    const unc = document.getElementById('uncertain').checked;
+    ann.events.push({frame:f, t:+t.toFixed(3), type:mode, uncertain:unc,
+                     rally:rally, pixel:p});
+  }
+  draw();
+};
+
+function renderCurFrame(f) {
+  const el = document.getElementById('curframe'); el.innerHTML='';
+  const bp = ann.balls[f];
+  if (bp && bp.points) bp.points.forEach((p,i)=>el.innerHTML+=`<div><span>球点 ${i+1}${bp.rally?' · R'+bp.rally:''}</span><span>${p[0]},${p[1]}</span></div>`);
+  ann.events.forEach((e,gi)=>{ if(e.frame===f)
+    el.innerHTML+=`<div><span>${e.type}${e.uncertain?'?':''}</span><span class="del" data-ev="${gi}">×</span></div>`;
+  });
+  el.querySelectorAll('.del').forEach(d=>d.onclick=()=>{
+    history.push(JSON.stringify(ann)); ann.events.splice(+d.dataset.ev,1); draw();
+  });
+  const cl = document.getElementById('courtlist'); cl.innerHTML='';
+  Object.keys(ann.court_points).sort().forEach(k=>
+    cl.innerHTML+=`<div><span>${k} (${WORLD[k]?.[0]??'?'},${WORLD[k]?.[1]??'?'})</span><span>${ann.court_points[k].join(',')}</span></div>`);
+}
+function updateStats(){
+  document.getElementById('n_court').textContent=Object.keys(ann.court_points).length;
+  document.getElementById('n_ball').textContent=Object.keys(ann.balls).length;
+  document.getElementById('n_hit').textContent=ann.events.filter(e=>e.type==='hit').length;
+  document.getElementById('n_bounce').textContent=ann.events.filter(e=>e.type==='bounce').length;
+}
+function status(s){ statusEl.textContent=s; }
+
+document.getElementById('prev').onclick=()=>seekToFrame(currentFrame()-1);
+document.getElementById('next').onclick=()=>seekToFrame(currentFrame()+1);
+document.getElementById('stepback').onclick=()=>seekToFrame(currentFrame()-10);
+document.getElementById('stepfwd').onclick=()=>seekToFrame(currentFrame()+10);
+seek.oninput=()=>seekToFrame(+seek.value);
+document.getElementById('play').onclick=()=>{
+  playing=!playing;
+  if(playing){ video.play(); document.getElementById('play').textContent='⏸ 暂停'; }
+  else { video.pause(); document.getElementById('play').textContent='▶ 播放'; }
+};
+video.onended=()=>{ playing=false; document.getElementById('play').textContent='▶ 播放'; };
+
+document.getElementById('newrally').onclick=()=>{
+  rally++; document.getElementById('cur_rally').textContent='R'+rally;
+  status('已切换到回合 R'+rally);
+};
+document.getElementById('undo').onclick=()=>{
+  if(history.length){ ann=JSON.parse(history.pop()); draw(); status('已撤销'); }
+};
+document.getElementById('clearframe').onclick=()=>{
+  history.push(JSON.stringify(ann)); const f=currentFrame();
+  delete ann.balls[f]; ann.events=ann.events.filter(e=>e.frame!==f); draw();
+};
+document.getElementById('export').onclick=async()=>{
+  const text = JSON.stringify(ann,null,2);
+  if (APP_MODE) {
+    status('正在保存标注并生成标定…');
+    try {
+      const r = await fetch('/api/project/annotation', {
+        method:'POST', headers:{'Content-Type':'application/json; charset=utf-8'},
+        body: text });
+      const res = await r.json();
+      if (!res.ok) { status('保存失败: '+(res.error||'未知错误')); return; }
+      if (res.homography) {
+        status('已保存：'+res.homography.n_points+' 角点，残差 '+res.homography.pixel_residual_px+'px');
+        setTimeout(()=>{ location.href='/'; }, 1200);
+      } else {
+        status(res.message||'标注已保存，但标定未生成（角点不足）');
+      }
+    } catch(err) { status('保存失败: '+err.message); }
+    return;
+  }
+  const blob = new Blob([text],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download=(ann.video.file||'annotation').replace(/\.[^.]+$/,'')+'.annotation.json';
+  a.click(); status('已导出标注 JSON');
+};
+document.getElementById('loadjson').onclick=()=>document.getElementById('jsonfile').click();
+document.getElementById('jsonfile').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{ try{
+    Object.assign(ann,JSON.parse(r.result));
+    const maxR = Math.max(0, ...ann.events.map(e=>e.rally||0),
+                          ...Object.values(ann.balls).map(b=>b.rally||0));
+    rally = maxR || 1; document.getElementById('cur_rally').textContent='R'+rally;
+    draw(); status('标注已导入，当前回合 R'+rally);
+  } catch(err){ status('导入失败: '+err.message); } };
+  r.readAsText(f);
+};
+
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.code==='ArrowLeft'){ seekToFrame(currentFrame()-1); e.preventDefault(); }
+  if(e.code==='ArrowRight'){ seekToFrame(currentFrame()+1); e.preventDefault(); }
+  if(e.key===' '){ document.getElementById('play').click(); e.preventDefault(); }
+});
+draw();
+</script>
+</body>
+</html>

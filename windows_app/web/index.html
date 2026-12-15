@@ -17,12 +17,24 @@
       </div>
     </div>
     <div class="header-actions">
+      <label class="btn ghost"><input type="file" id="videoFile" accept="video/*" style="display:none">选择视频</label>
+      <button id="annotateBtn" class="btn ghost">去标注</button>
       <button id="guideBtn" class="btn ghost">机位引导</button>
       <a id="csvBtn" class="btn ghost" href="/api/export.csv" download="tennis_shots.csv">导出 CSV</a>
       <span id="health" class="badge">本地服务</span>
       <button id="runBtn" class="btn primary">开始解析</button>
     </div>
   </header>
+
+  <div id="workflowBar" class="workflow-bar">
+    <span id="sourceLabel">当前：内置示例视频</span>
+    <span class="wf-step" id="wfVideo">① 视频</span>
+    <span class="wf-sep">→</span>
+    <span class="wf-step" id="wfAnn">② 标注</span>
+    <span class="wf-sep">→</span>
+    <span class="wf-step" id="wfRun">③ 解析</span>
+    <button id="resetBtn" class="btn ghost small">恢复示例</button>
+  </div>
 
   <div id="progressPanel" class="progress-panel hidden">
     <div class="progress-head">

@@ -133,6 +133,18 @@ body {
 .btn.ghost { background: transparent; }
 .btn.small { padding: 4px 10px; font-size: 12px; }
 
+.workflow-bar {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 12px 24px 0; padding: 10px 14px;
+  background: var(--panel, #161b22); border: 1px solid var(--border);
+  border-radius: 8px; font-size: 13px; color: var(--muted);
+}
+.workflow-bar #sourceLabel { margin-right: auto; font-weight: 600; color: var(--text); }
+.wf-step { padding: 3px 10px; border-radius: 12px; border: 1px solid var(--border); }
+.wf-step.done { color: var(--green, #3ecf8e); border-color: var(--green, #3ecf8e); }
+.wf-step.active { color: var(--accent, #4ea1ff); border-color: var(--accent, #4ea1ff); }
+.wf-sep { color: var(--muted); }
+
 .tabs { display: flex; gap: 4px; margin-top: 16px; border-bottom: 1px solid var(--border); }
 .tab {
   border: 0; background: transparent; color: var(--muted); cursor: pointer;
